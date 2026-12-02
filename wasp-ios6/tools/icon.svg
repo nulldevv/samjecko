@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Wasp: Classic iOS 6 skeuomorphic amber tile with MusicBee remote wasp mascot (UIPrerenderedIcon is on) -->
+  <defs>
+    <!-- Background amber-gold tile gradient -->
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD642"/>
+      <stop offset="0.45" stop-color="#F59E0B"/>
+      <stop offset="0.85" stop-color="#D97706"/>
+      <stop offset="1" stop-color="#8C3A00"/>
+    </linearGradient>
+
+    <!-- iOS 6 top glass arc gloss -->
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Translucent wing gradient -->
+    <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.90"/>
+      <stop offset="0.5" stop-color="#e0f2fe" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#bae6fd" stop-opacity="0.30"/>
+    </linearGradient>
+
+    <!-- Metallic headphones band -->
+    <linearGradient id="headbandGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="0.3" stop-color="#94a3b8"/>
+      <stop offset="0.5" stop-color="#f8fafc"/>
+      <stop offset="0.7" stop-color="#94a3b8"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+
+    <!-- Metallic earcup gradient -->
+    <linearGradient id="earcupGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="0.5" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <!-- Bee body yellow gradient -->
+    <linearGradient id="yellowStripe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef08a"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+
+    <!-- Bee body dark stripe -->
+    <linearGradient id="darkStripe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#292524"/>
+      <stop offset="1" stop-color="#0c0a09"/>
+    </linearGradient>
+
+    <!-- Eye gloss -->
+    <linearGradient id="eyeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1917"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background tile -->
+  <rect width="1024" height="1024" fill="url(#tile)"/>
+
+  <!-- Top rim highlight -->
+  <rect x="0" y="0" width="1024" height="6" fill="#ffffff" fill-opacity="0.35"/>
+
+  <!-- Inner border inset -->
+  <rect x="1" y="1" width="1022" height="1022" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.22"/>
+
+  <!-- Subtle honeycomb pattern in the background -->
+  <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="2" fill="none">
+    <polygon points="512,180 562,209 562,267 512,296 462,267 462,209"/>
+    <polygon points="412,238 462,267 462,325 412,354 362,325 362,267"/>
+    <polygon points="612,238 662,267 662,325 612,354 562,325 562,267"/>
+    <polygon points="312,296 362,325 362,383 312,412 262,383 262,325"/>
+    <polygon points="712,296 762,325 762,383 712,412 662,383 662,325"/>
+    <polygon points="212,354 262,383 262,441 212,470 162,441 162,383"/>
+    <polygon points="812,354 862,383 862,441 812,470 762,441 762,383"/>
+  </g>
+
+  <!-- DROP SHADOW of the entire Wasp mascot -->
+  <g transform="translate(0, 18)" opacity="0.45" fill="#451a03">
+    <!-- Shadow: Left Wing -->
+    <ellipse cx="320" cy="460" rx="190" ry="110" transform="rotate(-30 320 460)"/>
+    <!-- Shadow: Right Wing -->
+    <ellipse cx="704" cy="460" rx="190" ry="110" transform="rotate(30 704 460)"/>
+    <!-- Shadow: Headphone Band -->
+    <path d="M 330 460 A 200 200 0 0 1 694 460" stroke="#451a03" stroke-width="50" stroke-linecap="round" fill="none"/>
+    <!-- Shadow: Body & Head -->
+    <ellipse cx="512" cy="450" rx="145" ry="135"/>
+    <path d="M 390 530 C 390 730 470 820 512 850 C 554 820 634 730 634 530 Z"/>
+    <polygon points="502,840 522,840 512,875"/>
+    <!-- Shadow: Earcups -->
+    <rect x="290" y="420" width="60" height="110" rx="25"/>
+    <rect x="674" y="420" width="60" height="110" rx="25"/>
+  </g>
+
+  <!-- WINGS (Translucent glossy with white rims) -->
+  <!-- Left Wing -->
+  <g>
+    <ellipse cx="320" cy="445" rx="190" ry="110" transform="rotate(-30 320 445)" fill="url(#wingGrad)" stroke="#ffffff" stroke-width="4" stroke-opacity="0.8"/>
+    <!-- Wing Veins / Soundwave curves -->
+    <path d="M 230 400 Q 320 435 410 450" stroke="#ffffff" stroke-width="3" stroke-opacity="0.6" fill="none"/>
+    <path d="M 210 440 Q 300 460 380 470" stroke="#ffffff" stroke-width="2" stroke-opacity="0.4" fill="none"/>
+    <path d="M 270 370 Q 340 420 400 440" stroke="#ffffff" stroke-width="2" stroke-opacity="0.5" fill="none"/>
+  </g>
+  <!-- Right Wing -->
+  <g>
+    <ellipse cx="704" cy="445" rx="190" ry="110" transform="rotate(30 704 445)" fill="url(#wingGrad)" stroke="#ffffff" stroke-width="4" stroke-opacity="0.8"/>
+    <!-- Wing Veins -->
+    <path d="M 794 400 Q 704 435 614 450" stroke="#ffffff" stroke-width="3" stroke-opacity="0.6" fill="none"/>
+    <path d="M 814 440 Q 724 460 644 470" stroke="#ffffff" stroke-width="2" stroke-opacity="0.4" fill="none"/>
+    <path d="M 754 370 Q 684 420 624 440" stroke="#ffffff" stroke-width="2" stroke-opacity="0.5" fill="none"/>
+  </g>
+
+  <!-- HEADPHONE ARCH (behind head, over wings) -->
+  <path d="M 340 450 A 185 185 0 0 1 684 450" stroke="url(#headbandGrad)" stroke-width="40" stroke-linecap="round" fill="none"/>
+  <path d="M 340 450 A 185 185 0 0 1 684 450" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6" fill="none"/>
+
+  <!-- ANTENNAE with musical eighth notes at the tips! -->
+  <!-- Left antenna -->
+  <path d="M 460 330 Q 420 250 380 230" stroke="#1c1917" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- Left music note tip -->
+  <circle cx="370" cy="230" r="26" fill="#1c1917"/>
+  <circle cx="366" cy="225" r="8" fill="#ffffff" fill-opacity="0.5"/>
+  <path d="M 390 230 L 390 190 Q 420 195 430 215" stroke="#1c1917" stroke-width="12" stroke-linecap="round" fill="none"/>
+
+  <!-- Right antenna -->
+  <path d="M 564 330 Q 604 250 644 230" stroke="#1c1917" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- Right music note tip -->
+  <circle cx="654" cy="230" r="26" fill="#1c1917"/>
+  <circle cx="650" cy="225" r="8" fill="#ffffff" fill-opacity="0.5"/>
+  <path d="M 674 230 L 674 190 Q 704 195 714 215" stroke="#1c1917" stroke-width="12" stroke-linecap="round" fill="none"/>
+
+  <!-- BODY: Abdomen (Striped Waspy Tail) -->
+  <g>
+    <!-- Tail outline clip -->
+    <clipPath id="bodyClip">
+      <path d="M 380 520 C 380 730 465 825 512 855 C 559 825 644 730 644 520 Z"/>
+    </clipPath>
+
+    <!-- Stinger -->
+    <polygon points="502,845 522,845 512,885" fill="#0c0a09"/>
+
+    <!-- Striped Abdomen inside Clip -->
+    <g clip-path="url(#bodyClip)">
+      <!-- Stripe 1: Dark -->
+      <rect x="350" y="510" width="324" height="65" fill="url(#darkStripe)"/>
+      <!-- Stripe 2: Yellow -->
+      <rect x="350" y="575" width="324" height="65" fill="url(#yellowStripe)"/>
+      <!-- Stripe 3: Dark -->
+      <rect x="350" y="640" width="324" height="65" fill="url(#darkStripe)"/>
+      <!-- Stripe 4: Yellow -->
+      <rect x="350" y="705" width="324" height="65" fill="url(#yellowStripe)"/>
+      <!-- Stripe 5: Dark Tip -->
+      <rect x="350" y="770" width="324" height="95" fill="url(#darkStripe)"/>
+
+      <!-- Embossed white Play symbol on the center dark stripe -->
+      <polygon points="496,656 534,672 496,688" fill="#ffffff" fill-opacity="0.9"/>
+      <!-- Soft highlight on play button -->
+      <polygon points="496,656 534,672 496,674" fill="#ffffff" fill-opacity="0.4"/>
+    </g>
+
+    <!-- Abdomen Border -->
+    <path d="M 380 520 C 380 730 465 825 512 855 C 559 825 644 730 644 520 Z" fill="none" stroke="#292524" stroke-width="8"/>
+    <!-- Subtle 3D shine on left of abdomen -->
+    <path d="M 390 535 C 390 710 465 805 505 835" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-opacity="0.25"/>
+  </g>
+
+  <!-- HEAD: Big Friendly Glossy Head -->
+  <g>
+    <!-- Head Base (Honey yellow) -->
+    <ellipse cx="512" cy="435" rx="145" ry="130" fill="url(#yellowStripe)" stroke="#292524" stroke-width="8"/>
+    <!-- Head 3D Specular curve -->
+    <path d="M 400 370 Q 512 320 624 370" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-opacity="0.4" fill="none"/>
+
+    <!-- BIG CUTE EYES -->
+    <!-- Left Eye -->
+    <ellipse cx="445" cy="425" rx="42" ry="58" transform="rotate(-10 445 425)" fill="url(#eyeGrad)"/>
+    <!-- Left Eye Specular Reflection -->
+    <ellipse cx="435" cy="405" rx="16" ry="24" transform="rotate(-10 435 405)" fill="#ffffff"/>
+    <circle cx="455" cy="445" r="7" fill="#ffffff" fill-opacity="0.8"/>
+
+    <!-- Right Eye -->
+    <ellipse cx="579" cy="425" rx="42" ry="58" transform="rotate(10 579 425)" fill="url(#eyeGrad)"/>
+    <!-- Right Eye Specular Reflection -->
+    <ellipse cx="569" cy="405" rx="16" ry="24" transform="rotate(10 569 405)" fill="#ffffff"/>
+    <circle cx="589" cy="445" r="7" fill="#ffffff" fill-opacity="0.8"/>
+
+    <!-- Rosy Cheeks -->
+    <circle cx="395" cy="475" r="18" fill="#f97316" fill-opacity="0.35"/>
+    <circle cx="629" cy="475" r="18" fill="#f97316" fill-opacity="0.35"/>
+
+    <!-- Friendly Smile -->
+    <path d="M 488 480 Q 512 505 536 480" stroke="#1c1917" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- STUDIO HEADPHONES EAR CUPS (Over ears) -->
+  <!-- Left Earcup -->
+  <g>
+    <!-- Cushion -->
+    <rect x="330" y="390" width="46" height="110" rx="23" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+    <rect x="333" y="393" width="40" height="104" rx="20" fill="url(#earcupGrad)"/>
+    <!-- Outer metallic dome -->
+    <ellipse cx="334" cy="445" rx="18" ry="40" fill="url(#headbandGrad)" stroke="#0f172a" stroke-width="3"/>
+    <!-- Metallic highlight slit -->
+    <line x1="334" y1="415" x2="334" y2="475" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"/>
+  </g>
+  <!-- Right Earcup -->
+  <g>
+    <!-- Cushion -->
+    <rect x="648" y="390" width="46" height="110" rx="23" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+    <rect x="651" y="393" width="40" height="104" rx="20" fill="url(#earcupGrad)"/>
+    <!-- Outer metallic dome -->
+    <ellipse cx="690" cy="445" rx="18" ry="40" fill="url(#headbandGrad)" stroke="#0f172a" stroke-width="3"/>
+    <!-- Metallic highlight slit -->
+    <line x1="690" y1="415" x2="690" y2="475" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"/>
+  </g>
+
+  <!-- SOUNDWAVES around the headphones -->
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55" fill="none">
+    <!-- Left waves -->
+    <path d="M 280 415 A 40 40 0 0 0 280 475"/>
+    <path d="M 255 395 A 70 70 0 0 0 255 495" stroke-opacity="0.35"/>
+    <!-- Right waves -->
+    <path d="M 744 415 A 40 40 0 0 1 744 475"/>
+    <path d="M 769 395 A 70 70 0 0 1 769 495" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- CLASSIC iOS 6 CURVED TOP GLASS ARC -->
+  <path d="M0 0 H1024 V438 C790 530 234 530 0 438 Z" fill="url(#gloss)"/>
+</svg>

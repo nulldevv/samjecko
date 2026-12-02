@@ -1,0 +1,10 @@
+Package: com.ios6.duolearn
+Name: LingoLearn
+Version: 1.2.1
+Architecture: iphoneos-arm
+Description: Interactive language learning and vocabulary trainer for iOS 5-10 with live language curriculum, multiple choice quizzes, word ordering, flashcards, TTS pronunciation, streak counter, XP, and crowns.
+Maintainer: Developer
+Author: Developer
+Section: Education
+Depends: firmware (>= 5.0), firmware (<< 11.0)
+Icon: file:///Applications/DuoLearn.app/Icon.png

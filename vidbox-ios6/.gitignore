@@ -1,0 +1,15 @@
+tools/local.json
+.theos/
+packages/
+vendor/mbedtls/
+vendor/libwebp/
+*.log
+*.map
+
+.theos/
+packages/
+dist/
+tools/local.json
+*.ipa
+*.deb
+*.log

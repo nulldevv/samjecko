@@ -1,0 +1,10 @@
+Package: com.ios6.revine
+Name: Revine
+Version: 0.3.0
+Architecture: iphoneos-arm
+Description: Connects original Vine to diVine: real login, videos, social actions, profile editing and native six-second video uploads. Requires an original compatible Vine IPA installed separately.
+Maintainer: Developer
+Author: Developer
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 6.0), firmware (<< 11.0)
+Conflicts: bag.xml.vineredirect

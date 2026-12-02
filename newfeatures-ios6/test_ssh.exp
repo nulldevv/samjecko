@@ -1,0 +1,9 @@
+#!/usr/bin/expect -f
+set timeout 10
+spawn ssh -o HostKeyAlgorithms=+ssh-rsa -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@device.example.invalid "echo SSH_WORKS"
+expect {
+    "password:" { send "CONFIGURE_LOCALLY\r"; exp_continue }
+    "SSH_WORKS" { puts "SSH OK"; exit 0 }
+    timeout { puts "TIMEOUT"; exit 1 }
+    eof { puts "EOF"; exit 1 }
+}

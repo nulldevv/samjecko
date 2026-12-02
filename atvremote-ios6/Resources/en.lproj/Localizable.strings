@@ -1,0 +1,27 @@
+"APP_NAME" = "TV Remote";
+"SETTINGS" = "Settings";
+"DONE" = "Done";
+"SCAN" = "Scan";
+"BUTTONS_MODE" = "Buttons";
+"TOUCHPAD_MODE" = "Touchpad";
+"BTN_BACK" = " Back";
+"BTN_HOME" = " Home";
+"BTN_MENU" = " Menu";
+"KEYBOARD" = "Keyboard";
+"SEND_TEXT" = "Send Text";
+"TYPE_TEXT_PLACEHOLDER" = "Type text to send to TV...";
+"CANCEL" = "Cancel";
+"SEND" = "Send";
+"SEC_DISCOVERED_SCANNING" = "Discovered Devices (Scanning...)";
+"SEC_DISCOVERED" = "Discovered Network Devices";
+"SEC_MANUAL" = "Manual Connection";
+"SEC_PROTOCOL" = "Remote Control Protocol";
+"SEC_STATUS" = "Device Status";
+"SCANNING_WIFI" = "Scanning local WiFi...";
+"NO_DEVICES" = "No devices found (tap 'Scan' to retry)";
+"TV_HOST" = "IP Address";
+"TV_PORT" = "Port";
+"PING_REACH" = "Ping Reachability";
+"TARGET_TV" = "Target TV";
+
+"The server closed the connection before the response was complete." = "The server closed the connection before the response was complete.";

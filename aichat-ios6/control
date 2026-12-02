@@ -1,0 +1,9 @@
+Package: com.ios6.aichat
+Name: AI Chat
+Version: 0.4.2
+Architecture: iphoneos-arm
+Description: Multi-provider AI chat client for iOS 5-10 (universal)
+Maintainer: Developer
+Author: Developer
+Section: Utilities
+Depends: firmware (>= 5.0), firmware (<< 11.0)

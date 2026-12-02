@@ -1,0 +1,3 @@
+/* TimeTable - the system's permission questions. */
+
+"NSLocationWhenInUseUsageDescription" = "TimeTable uses your location to show the stops near you.";

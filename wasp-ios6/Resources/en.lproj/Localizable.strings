@@ -1,0 +1,65 @@
+/* Wasp English Localizable Strings */
+
+/* Tab Bar */
+"Now Playing" = "Now Playing";
+"Queue" = "Queue";
+"Playlists" = "Playlists";
+"Library" = "Library";
+"Settings" = "Settings";
+
+/* Player Screen */
+"Not Playing" = "Not Playing";
+"Unknown Artist" = "Unknown Artist";
+"Unknown Title" = "Unknown Title";
+"Unknown Album" = "Unknown Album";
+"Disconnected" = "Disconnected";
+"Connecting..." = "Connecting...";
+"Connected" = "Connected";
+"Shuffle: Off" = "Shuffle: Off";
+"Shuffle: On" = "Shuffle: On";
+"Shuffle: Auto-DJ" = "Shuffle: Auto-DJ";
+"Repeat: None" = "Repeat: None";
+"Repeat: All" = "Repeat: All";
+"Repeat: One" = "Repeat: One";
+"Lyrics" = "Lyrics";
+"No Lyrics Available" = "No lyrics available for this track.";
+
+/* Queue / Playlists */
+"Now Playing Queue" = "Now Playing Queue";
+"Empty Queue" = "Queue is empty";
+"Clear Queue" = "Clear Queue";
+"Remove from Queue" = "Remove";
+"Play Next" = "Play Next";
+"Tracks" = "Tracks";
+"No Playlists Found" = "No playlists found in MusicBee.";
+
+/* Library */
+"Music Library" = "Music Library";
+"Artists" = "Artists";
+"Albums" = "Albums";
+"Genres" = "Genres";
+"All Tracks" = "All Tracks";
+
+/* Settings & Connection */
+"Connection" = "Connection";
+"Server IP Address" = "Server IP Address";
+"Port" = "Port";
+"Connect" = "Connect";
+"Disconnect" = "Disconnect";
+"Auto-Discovery" = "Auto-Discovery";
+"Discovered Servers" = "Discovered Servers";
+"Searching for MusicBee..." = "Searching for MusicBee on Wi-Fi...";
+"No servers found yet" = "No servers found yet. Make sure MusicBee Remote plugin is enabled on your PC.";
+"Preferences" = "Preferences";
+"Vibrate on Track Change" = "Vibrate on Track Change";
+"Keep Screen Awake" = "Keep Screen Awake";
+"Cover on the Left" = "Cover on the Left";
+"About" = "About";
+"Version" = "Version";
+"MusicBee Remote Client" = "MusicBee Remote for iOS 6";
+"Author" = "Author";
+"Done" = "Done";
+"Cancel" = "Cancel";
+"OK" = "OK";
+"Error" = "Error";
+"Cannot connect to MusicBee. Please check your PC IP and port." = "Cannot connect to MusicBee. Please check your PC IP and port.";

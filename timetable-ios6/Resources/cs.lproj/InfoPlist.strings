@@ -1,0 +1,3 @@
+/* TimeTable - dotazy systému na oprávnění. */
+
+"NSLocationWhenInUseUsageDescription" = "TimeTable používá vaši polohu k zobrazení zastávek ve vašem okolí.";

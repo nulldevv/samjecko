@@ -1,0 +1,9 @@
+Package: com.ios6.authenticator
+Name: Authenticator
+Version: 1.0.1
+Architecture: iphoneos-arm
+Description: Fully offline Two-Factor Authenticator (TOTP/HOTP) for iOS 5-10 with Google Authenticator import/export, clock drift adjustment, iTunes File Sharing, and authentic iOS 6 skeuomorphic design (CZ+EN).
+Maintainer: Developer
+Author: Developer
+Section: Utilities
+Depends: firmware (>= 5.0), firmware (<< 11.0)

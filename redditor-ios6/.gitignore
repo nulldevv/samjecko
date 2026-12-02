@@ -1,0 +1,8 @@
+
+.theos/
+packages/
+dist/
+tools/local.json
+*.ipa
+*.deb
+*.log

@@ -1,0 +1,14 @@
+# localhost backend for the revived NASA iOS app. nginx on the same host forwards the hostname here (nginx/nasa.conf).
+services:
+  nasa:
+    build: .
+    container_name: nasa
+    restart: unless-stopped
+    ports:
+      - "8731:8731"
+    environment:
+      - NASA_HOST=localhost
+      - NASA_PORT=8731
+      - NASA_YT_HELPER=
+    volumes:
+      - ./cache:/cache

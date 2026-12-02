@@ -1,0 +1,10 @@
+Package: com.ios6.respring
+Name: Respring
+Depends: firmware (>= 5.0)
+Version: 1.0.1
+Architecture: iphoneos-arm
+Description: Simple, instantaneous Respring app and CLI utility for iPad and iPhone.
+Maintainer: Developer
+Author: Developer
+Section: Utilities
+Tag: role::cydia, purpose::utility

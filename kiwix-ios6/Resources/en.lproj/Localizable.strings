@@ -1,0 +1,48 @@
+/* Kiwix iOS 6 English strings */
+"Library" = "Library";
+"RefreshLibrary" = "Refresh library";
+"WiFiServerStartFailed" = "Could not start Wi-Fi Transfer. Check your network connection and try again.";
+"Search" = "Search";
+"Bookmarks" = "Bookmarks";
+"Downloads" = "Downloads";
+"WiFiUpload" = "Wi-Fi Transfer";
+"NoArchivesTitle" = "No ZIM Archives Found";
+"NoArchivesMessage" = "Add .zim files via iTunes File Sharing, download them from the online catalog, or use Wi-Fi Transfer.";
+"SearchPlaceholder" = "Search articles...";
+"Searching" = "Searching...";
+"NoResults" = "No articles found";
+"ArticlesCount" = "%u articles";
+"SizeFormat" = "%.1f MB";
+"SizeFormatGB" = "%.2f GB";
+"Appearance" = "Appearance";
+"Light" = "Light";
+"Sepia" = "Sepia";
+"Dark" = "Dark";
+"Cancel" = "Cancel";
+"Download" = "Download";
+"Downloading" = "Downloading...";
+"Done" = "Done";
+"Error" = "Error";
+"OK" = "OK";
+"WiFiServerRunning" = "Open this address in your computer's browser:";
+"WiFiServerHint" = "Make sure your device and computer are on the same Wi-Fi network.";
+"StopServer" = "Stop";
+"Back" = "Back";
+"Forward" = "Forward";
+"LargerText" = "Larger text";
+"SmallerText" = "Smaller text";
+
+"ImportFailed" = "Import failed";
+
+"UploadInvalidRequest" = "Invalid upload request.";
+
+"UploadComplete" = "Archive saved.";
+
+"UploadFailed" = "Upload failed. Please try again.";
+
+"DownloadInvalidURL" = "Enter a valid HTTP or HTTPS address.";
+"DownloadBusy" = "A download is already in progress.";
+"FeaturedArchives" = "Featured archives for mobile devices";
+"DownloadingFile" = "Downloading %@…";
+"DownloadComplete" = "The ZIM archive was downloaded.";
+"DownloadSaveFailed" = "Could not save the downloaded archive. Check available storage.";

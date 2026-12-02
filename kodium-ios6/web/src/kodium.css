@@ -1,0 +1,295 @@
+/* Kodium's own parts of the workbench. The theme's var(--vscode-...) colours are settled when the app is built and
+   come again with another theme, as VS Code's own (tools/assemble-site.mjs). */
+
+/* Markdown as Kodium shows it: an extension's README, features and changelog (in a webview in VS Code, which the iOS 6
+   engine cannot run), and the preview of a Markdown file */
+.kodium-markdown {
+  box-sizing: border-box;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 26px 40px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--vscode-editor-foreground);
+  word-wrap: break-word;
+  -webkit-user-select: text;
+  user-select: text;
+  outline: none;
+}
+/* (16 px above the first element - not by "> :first-child": a rule that the old WebKit checks on every element of the
+   page, see tools/assemble-site.mjs) */
+.kodium-markdown > h1:first-child, .kodium-markdown > h2:first-child, .kodium-markdown > h3:first-child,
+.kodium-markdown > h4:first-child, .kodium-markdown > h5:first-child, .kodium-markdown > h6:first-child,
+.kodium-markdown > hr:first-child { margin-top: 0; }
+.kodium-markdown img { max-width: 100%; }
+.kodium-markdown a { color: var(--vscode-textLink-foreground); text-decoration: none; }
+.kodium-markdown a:hover { color: var(--vscode-textLink-activeForeground); text-decoration: underline; }
+.kodium-markdown h1, .kodium-markdown h2, .kodium-markdown h3, .kodium-markdown h4, .kodium-markdown h5, .kodium-markdown h6 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 24px 0 12px;
+}
+.kodium-markdown h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--vscode-widget-border); }
+.kodium-markdown h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--vscode-widget-border); }
+.kodium-markdown h3 { font-size: 1.25em; }
+.kodium-markdown p, .kodium-markdown ul, .kodium-markdown ol, .kodium-markdown table, .kodium-markdown pre, .kodium-markdown blockquote {
+  margin: 0 0 12px;
+}
+.kodium-markdown ul, .kodium-markdown ol { padding-left: 2em; }
+.kodium-markdown code {
+  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-size: 0.9em;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background-color: var(--vscode-textCodeBlock-background);
+}
+.kodium-markdown pre {
+  padding: 12px 16px;
+  border-radius: 3px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--vscode-textCodeBlock-background);
+}
+.kodium-markdown pre code { padding: 0; background: none; font-size: 13px; line-height: 19px; }
+/* (a code block in the colours of its language: the editor's tokens in place of the pre) */
+.kodium-markdown [data-code] {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border-radius: 3px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: pre;
+  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 19px;
+  background-color: var(--vscode-textCodeBlock-background);
+}
+.kodium-markdown blockquote {
+  padding: 0 12px;
+  border-left: 4px solid var(--vscode-textBlockQuote-border);
+  background: var(--vscode-textBlockQuote-background);
+}
+.kodium-markdown table { display: block; overflow: auto; border-collapse: collapse; }
+.kodium-markdown th, .kodium-markdown td { padding: 5px 10px; border: 1px solid var(--vscode-widget-border); }
+.kodium-markdown th { text-align: left; }
+.kodium-markdown hr { height: 1px; border: 0; background: var(--vscode-widget-border); }
+.kodium-markdown kbd {
+  padding: 1px 4px;
+  border: 1px solid var(--vscode-widget-border);
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* the preview (preview.ts): a page in a frame, or Markdown. (iOS 6 lays a frame out as tall as its page and does not
+   scroll it: the box around it scrolls.) */
+.kodium-preview {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--vscode-editor-background);
+}
+.kodium-preview.kodium-page {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.kodium-preview-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: #fff;
+}
+
+/* What the finger is on (presses.ts): a toolbar's button as when held under the mouse, a row, a tab, a header as under
+   the mouse, a menu's item as chosen, a button a little lighter. (!important over the lists' own rules for selected
+   and focused rows, which name their list's id.) */
+.monaco-workbench .monaco-action-bar:not(.vertical) .action-item.kd-pressed .action-label,
+.monaco-workbench .activitybar .action-item.kd-pressed,
+.monaco-workbench .kd-pressed.button,
+.monaco-workbench .kd-pressed.monaco-custom-toggle {
+  background-color: var(--vscode-toolbar-activeBackground) !important;
+}
+.monaco-workbench .monaco-list-row.kd-pressed,
+.monaco-workbench .tab.kd-pressed,
+.monaco-workbench .pane-header.kd-pressed,
+.monaco-workbench .monaco-breadcrumb-item.kd-pressed {
+  background-color: var(--vscode-list-hoverBackground) !important;
+}
+.monaco-workbench .monaco-menu .action-item.kd-pressed > .action-menu-item {
+  background-color: var(--vscode-menu-selectionBackground) !important;
+  color: var(--vscode-menu-selectionForeground) !important;
+}
+.monaco-workbench .statusbar-item.kd-pressed { background-color: var(--vscode-statusBarItem-activeBackground) !important; }
+.monaco-workbench .monaco-button.kd-pressed, .monaco-workbench .monaco-text-button.kd-pressed { opacity: 0.8; }
+
+/* The quick input's rows (the palette, Go to File...). The engine makes VS Code's flex rows old flexboxes (display:
+   -webkit-box), and an old flexbox with a flexible child that has to grow lays all its children out once more - five
+   of them nested in a row, so a row's text was laid out up to 32 times. The three outer flexible children are as wide
+   as their box from the start, so that none has to grow: a row scrolled into the palette 18 % sooner (iPad 2, a row a
+   frame: 66 -> 54 ms a frame). (The inner two, the label beside its keybinding, measured no better.) */
+.quick-input-widget .quick-input-list .monaco-tl-contents,
+.quick-input-widget .quick-input-list .quick-input-list-label {
+  width: 100%;
+}
+.quick-input-widget .quick-input-list .quick-input-list-rows {
+  width: 100%;
+  margin-left: 0;
+  padding-left: 5px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+/* (the suggestions' rows likewise: their contents beside the hidden icon) */
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row > .contents {
+  width: 100%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+/* Text selection as iOS 6 has it (selection.ts): the handles of a selection - a blue bar along the line, a glossy blue
+   knob above its start and below its end, in a box wide enough for the finger -, the round loupe above the finger
+   with its glass, and the black callout of the edits with its arrow. */
+.monaco-editor .kd-handle {
+  position: absolute;
+  z-index: 40;
+  width: 44px;
+}
+.monaco-editor .kd-handle-bar {
+  position: absolute;
+  left: 21px;
+  width: 2px;
+  background-color: #2f6fdc;
+}
+.monaco-editor .kd-handle-knob {
+  position: absolute;
+  left: 15px;
+  width: 12px;
+  height: 12px;
+  margin-top: -1px;
+  border: 1px solid #1d4cae;
+  border-radius: 7px;
+  background-color: #3a7ae4;
+  background-image: -webkit-linear-gradient(top, #b4d0fd 0%, #5b93ef 45%, #2f68db 55%, #2a5fcf 100%);
+  background-image: linear-gradient(to bottom, #b4d0fd 0%, #5b93ef 45%, #2f68db 55%, #2a5fcf 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.kd-loupe-host,
+.kd-loupe-host.monaco-editor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  z-index: 3000;
+  pointer-events: none;
+}
+/* (the loupe's shadow and glass are a layer of their own above it, drawn once and only moved: drawn with the lines at
+   every move of the finger they were 8 of its ~50 ms a frame on the iPad 2) */
+.monaco-editor .kd-loupe {
+  position: absolute;
+  z-index: 42;
+  width: 116px;
+  height: 116px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  border-radius: 59px;
+  pointer-events: none;
+}
+.monaco-editor .kd-loupe-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4000px;
+  height: 4000px;
+  -webkit-transform-origin: 0 0;
+  transform-origin: 0 0;
+}
+.monaco-editor .kd-loupe-content .view-lines,
+.monaco-editor .kd-loupe-content .view-overlays {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: pre;
+}
+.monaco-editor .kd-loupe-caret {
+  position: absolute;
+  width: 2px;
+  background-color: #3a7ae4;
+}
+.monaco-editor .kd-loupe-glass {
+  position: absolute;
+  z-index: 43;
+  width: 116px;
+  height: 116px;
+  border-radius: 58px;
+  background-image: -webkit-radial-gradient(50% 0%, ellipse cover, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0) 60%);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.25);
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  pointer-events: none;
+}
+.monaco-editor .kd-callout {
+  position: absolute;
+  z-index: 44;
+  height: 37px;
+  white-space: nowrap;
+  border: 1px solid rgba(0, 0, 0, 0.9);
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  background-image: -webkit-linear-gradient(top, #5c5c5c 0%, #303030 50%, #141414 51%, #060606 100%);
+  background-image: linear-gradient(to bottom, #5c5c5c 0%, #303030 50%, #141414 51%, #060606 100%);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  font: bold 14px/37px Helvetica, Arial, sans-serif;
+  color: #fff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.monaco-editor .kd-callout-item {
+  display: inline-block;
+  height: 37px;
+  padding: 0 13px;
+  border-left: 1px solid rgba(0, 0, 0, 0.85);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+.monaco-editor .kd-callout-item:first-child {
+  border-left: 0;
+  border-radius: 7px 0 0 7px;
+  box-shadow: none;
+}
+.monaco-editor .kd-callout-item:nth-last-child(2) { border-radius: 0 7px 7px 0; }
+.monaco-editor .kd-callout-item.kd-down {
+  background-image: -webkit-linear-gradient(top, #6f9df5 0%, #3c72e6 50%, #2459d6 51%, #1d4ec3 100%);
+  background-image: linear-gradient(to bottom, #6f9df5 0%, #3c72e6 50%, #2459d6 51%, #1d4ec3 100%);
+}
+.monaco-editor .kd-callout-arrow {
+  position: absolute;
+  bottom: -10px;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 10px solid #070707;
+}
+.monaco-editor .kd-callout.kd-below .kd-callout-arrow {
+  top: -10px;
+  bottom: auto;
+  border-top: 0;
+  border-bottom: 10px solid #5a5a5a;
+}
+
+/* A composited layer for each part that changes while one works. After a change, the iOS 6 engine maps the repaint
+   rectangle of every box it laid out through all of its ancestors, up to the nearest composited layer - without
+   these the root of the page, 30 levels up in VS Code's DOM (and the old flexbox lays a row's children out more than
+   once). Measured on the iPad 2: a change of a tab's label was a 90 ms layout, a line of the editor 8 ms, its line
+   number 13; with these layers 42, 4.5 and 6, and a key typed 10-15 % sooner. (Not the activity bar: the menu of its
+   menu button opens inside it, and a layer of its own kept the menu under the side bar's.) */
+.monaco-workbench .part.editor > .content .editor-group-container > .title,
+.monaco-workbench .part.statusbar,
+.monaco-workbench .part.sidebar,
+.monaco-workbench .part.panel,
+.monaco-editor .overflow-guard {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}

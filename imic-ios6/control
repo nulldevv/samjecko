@@ -1,0 +1,9 @@
+Package: com.ios6.imic
+Name: MicRemote
+Version: 1.2.1
+Architecture: iphoneos-arm
+Description: Real-time wireless microphone streamer for iOS 5-10. Streams live audio directly from device microphone to PC/Mac via AndroidMic protocol (port 54345), low-latency UDP/TCP, or live HTTP WAV stream without saving audio.
+Maintainer: Developer
+Author: Developer
+Section: Utilities
+Depends: firmware (>= 5.0), firmware (<< 11.0)

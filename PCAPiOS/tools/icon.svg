@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- PCAPiOS: classic iOS 6 skeuomorphic ocean-cobalt radar & packet inspector tile -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2ea8ff"/>
+      <stop offset="0.52" stop-color="#0c66c8"/>
+      <stop offset="1" stop-color="#07346e"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="glyph" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d8f0ff"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6cffb8"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#6ce4ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background tile -->
+  <rect width="1024" height="1024" fill="url(#tile)"/>
+  <!-- Top rim highlight -->
+  <rect x="0" y="0" width="1024" height="8" fill="#ffffff" fill-opacity="0.28"/>
+
+  <!-- Concentric radar / packet capture rings -->
+  <g fill="none" stroke="#8ad4ff" stroke-opacity="0.28" stroke-width="14">
+    <circle cx="512" cy="512" r="360"/>
+    <circle cx="512" cy="512" r="250"/>
+    <circle cx="512" cy="512" r="140"/>
+  </g>
+  <g stroke="#8ad4ff" stroke-opacity="0.22" stroke-width="8">
+    <line x1="120" y1="512" x2="904" y2="512"/>
+    <line x1="512" y1="120" x2="512" y2="904"/>
+  </g>
+
+  <!-- Soft drop shadow for central packet waveform & inspector ring -->
+  <g transform="translate(0, 16)" fill="none" stroke="#031c3d" stroke-opacity="0.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="512" cy="512" r="292" stroke-width="44"/>
+    <polyline points="236,522 362,522 418,358 486,668 556,412 612,566 664,522 788,522" stroke-width="44"/>
+    <!-- Up/Down HTTP packet arrows -->
+    <polyline points="326,356 376,306 426,356" stroke-width="32"/>
+    <line x1="376" y1="306" x2="376" y2="412" stroke-width="32"/>
+    <polyline points="598,668 648,718 698,668" stroke-width="32"/>
+    <line x1="648" y1="612" x2="648" y2="718" stroke-width="32"/>
+  </g>
+
+  <!-- Foreground inspector ring & live packet pulse -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="512" cy="512" r="292" stroke="url(#glyph)" stroke-width="42"/>
+    <polyline points="236,522 362,522 418,358 486,668 556,412 612,566 664,522 788,522" stroke="url(#pulse)" stroke-width="42"/>
+    <!-- GET / POST directional arrows -->
+    <polyline points="326,356 376,306 426,356" stroke="#ffffff" stroke-width="30"/>
+    <line x1="376" y1="306" x2="376" y2="412" stroke="#ffffff" stroke-width="30"/>
+    <polyline points="598,668 648,718 698,668" stroke="#7affc6" stroke-width="30"/>
+    <line x1="648" y1="612" x2="648" y2="718" stroke="#7affc6" stroke-width="30"/>
+  </g>
+
+  <!-- Glowing packet nodes -->
+  <circle cx="418" cy="358" r="24" fill="#ffffff"/>
+  <circle cx="486" cy="668" r="24" fill="#7affc6"/>
+  <circle cx="556" cy="412" r="24" fill="#ffffff"/>
+
+  <!-- iOS 6 iconic curved top glass arc -->
+  <path d="M0 0 H1024 V438 C790 530 234 530 0 438 Z" fill="url(#gloss)"/>
+</svg>

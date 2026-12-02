@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>proxy test</title>
+<script src="https://cdn.jsdelivr.net/npm/acorn@8.14.0/dist/acorn.js"></script>
+<script src="../Resources/jsfix.js"></script>
+</head>
+<body>
+<pre id="out">running</pre>
+<script>
+// The Proxy stand-in the transpiler gives scripts that use Proxy without a fallback (JSFix.transpile with proxy: true;
+// on the device the old engine has no Proxy, so it is automatic there).
+var CASES = [
+  ['get and set traps', 'var log = []; var p = new Proxy({ a: 1 }, { get: function (t, k) { log.push("get " + k); return t[k]; }, set: function (t, k, v) { log.push("set " + k); t[k] = v * 2; return true; } }); p.a; p.a = 5; var last = p.a; return [log, last];', [['get a', 'set a', 'get a'], 10]],
+  ['no traps forward', 'var t = { a: 1 }; var p = new Proxy(t, {}); p.a = 2; return [t.a, p.a, Object.keys(p)];', [2, 2, ['a']]],
+  ['array push reaches the set trap', 'var t = [1], hits = 0; var p = new Proxy(t, { set: function (t, k, v) { hits++; t[k] = v; return true; } }); p.push(2); return [t.length, t[1], hits > 0, Array.isArray(p), JSON.stringify(p), p.length];', [2, 2, true, true, '[1,2]', 2]],
+  ['function apply', 'var f = new Proxy(function (a) { return a + 1; }, { apply: function (t, self, args) { return t(args[0]) * 10; } }); return f(1);', 20],
+  ['function construct', 'var C = new Proxy(function (x) { this.x = x; }, { construct: function (t, args) { return { made: args[0] }; } }); var D = new Proxy(function (x) { this.x = x; }, {}); return [new C(3).made, new D(4).x];', [3, 4]],
+  ['ownKeys give the scope keys', 'var p = new Proxy({ objects: [{ a: 1 }] }, { ownKeys: function () { return ["a"]; }, get: function (t, k) { return k === "a" ? t.objects[0].a : undefined; } }); var r; with (p) { r = a; } return r;', 1],
+  ['methods see the proxy as this', 'var p = new Proxy({ n: 1, inc: function () { this.n++; return this.n; } }, { get: function (t, k) { return t[k]; }, set: function (t, k, v) { t[k] = v + 100; return true; } }); return p.inc();', 102],
+  ['needs new', 'try { Proxy({}, {}); return "no"; } catch (e) { return e instanceof TypeError; }', true],
+  ['non-object target', 'try { new Proxy(1, {}); return "no"; } catch (e) { return e instanceof TypeError; }', true],
+  // framer-motion: motion.div comes from a get trap on a function target
+  ['factory proxy answers tag names', 'var cache = {}; var motion = new Proxy(function (c) { return "C:" + c; }, { get: function (t, k) { return k === "create" ? t : (cache[k] || (cache[k] = "C:" + k)); } }); return [motion.div, motion.svg, motion.create("x"), motion("y"), typeof motion];', ['C:div', 'C:svg', 'C:x', 'C:y', 'function']],
+  // Vue's reactive Map: only a get trap, which hands out instrumented methods; they must come through it
+  ['collection methods through the get trap', 'var raw = new Map([["a", 1]]); var inst = { get: function (k) { return this.__v_raw.get(k) * 10; }, set: function (k, v) { this.__v_raw.set(k, v); return this; }, has: function (k) { return this.__v_raw.has(k); } }; var p = new Proxy(raw, { get: function (t, k) { if (k === "__v_raw") return t; if (Object.prototype.hasOwnProperty.call(inst, k)) return inst[k]; if (k === "size") return t.size; var v = t[k]; return typeof v === "function" ? v.bind(t) : v; } }); p.set("b", 2); var keys = []; p.forEach(function (v, k) { keys.push(k); }); return [p.get("a"), p.get("b"), p.has("b"), p.size, keys.join()];', [10, 20, true, 2, 'a,b']],
+  // style slots of tailwind-variants through a get trap (kosik.cz's pt.root(...), pt.overlay())
+  ['slot names through a get trap', 'var pt = new Proxy({}, { get: function (t, k) { return function (o) { return k + ":" + o; }; } }); var a = new Proxy({}, { get: function () { return 1; } }); return [pt.root(1), pt.overlay(2), pt.headerContent(3), Object.keys(pt).length, a.root, Object.getPrototypeOf(a) !== Object.prototype];', ['root:1', 'overlay:2', 'headerContent:3', 0, 1, true]],
+  // motion-v (Vue): an object target whose handler only reads; a reactive object (set/has/ownKeys too) gets no names
+  ['read-only object proxy answers tag names', 'var m = new Proxy({}, { get: function (t, k) { return k === "create" ? function (c) { return "M:" + c; } : "M:" + k; } }); var r = new Proxy({}, { get: function (t, k) { return t[k]; }, set: function (t, k, v) { t[k] = v; return true; }, has: function (t, k) { return k in t; }, ownKeys: function (t) { return Object.keys(t); } }); return [m.create("div"), m.span, Object.keys(m).length, "div" in r, r.div];', ['M:div', 'M:span', 0, false, undefined]],
+  // Twitch's router wrapper: a class whose constructor returns new Proxy(this, { get: (e, t) => t in e ? e[t] : this.router[t] });
+  // the names of the object it hands the rest to answer through the trap (router.state was undefined: RouterProvider threw)
+  // Instagram's selector logging: a reading proxy around the Redux state (a plain object) makes a proxy of each value it
+  // reads; its trap must run only for what the page reads (asked about other names, it threw and switched itself off)
+  ['a watcher around a plain object hears only the reads', 'var calls = []; var st = { user: { id: 1, name: "a" }, feed: { items: [], cursor: "x" } }; var p = new Proxy(st, { get: function (t, k) { calls.push(k); return t[k]; } }); var u = p.user; return [u.id, calls.join()];', [1, 'user']],
+  ['read-only proxy that forwards to an inner object','function W() { this.own = 1; var n = 0; this.router = { get state() { return { at: n }; }, basename: "/", navigate: function () { n++; return "went"; }, subscribe: function () { return "inner"; } }; this.subscribe = function () { return "outer"; }; var self = this; return new Proxy(this, { get: function (e, t) { return t in e ? e[t] : self.router[t]; } }); } W.prototype.hello = function () { return "hi " + this.own; }; var p = new W(); var s1 = p.state.at; p.navigate(); return [s1, p.state.at, p.basename, p.subscribe(), p.hello(), p.own, Object.keys(p).indexOf("state"), p.missing];', [0, 1, '/', 'outer', 'hi 1', 1, -1, undefined]],
+  // TikTok's device info: an empty object whose trap hands every name to an object it makes on first use
+  // (K.cF.isHevcTypeSupported() was undefined); a trap that answers without reading an object gets nothing from that
+  ['lazy forwarding proxy of an empty object', 'var made = 0; function C() { made++; this._n = 2; } C.prototype.twice = function () { return this._n * 2; }; Object.defineProperty(C.prototype, "n", { get: function () { return this._n; } }); var inst = null; var cF = new Proxy({}, { get: function (e, t) { var i = inst || (inst = new C()), r = i[t]; return typeof r === "function" ? r.bind(i) : r; } }); var k = new Proxy({}, { get: function (e, t) { return t; } }); return [cF.twice(), cF.n, cF._n, cF.missing, made, Object.keys(cF).length, k.div, ({}).__br_self];', [4, 2, 2, null, 1, 0, 'div', null]]
+];
+var pass = 0, lines = [];
+CASES.forEach(function (c) {
+  var got, err = null;
+  try { got = (0, eval)(JSFix.transpile('(function () {' + c[1] + '})();', { proxy: true })); } catch (e) { err = e; }
+  var ok = !err && JSON.stringify(got) === JSON.stringify(c[2]);
+  if (ok) pass++;
+  lines.push((ok ? 'OK   ' : 'FAIL ') + c[0] + (ok ? '' : ': got ' + (err ? 'error ' + err : JSON.stringify(got)) + ', expected ' + JSON.stringify(c[2])));
+});
+// typeof Proxy keeps the engine's answer (a library with a fallback takes it); the rest gets the stand-in
+var text = JSFix.transpile('var t = typeof Proxy; let p = new Proxy({}, {});', { proxy: true });
+var textOk = /typeof Proxy/.test(text) && /new __br_Proxy\(/.test(text);
+lines.push((textOk ? 'OK   ' : 'FAIL ') + 'typeof Proxy untouched');
+if (textOk) pass++;
+// a script the engine parses: the text path (as without a native Proxy on the device)
+var saved = window.Proxy;
+window.Proxy = undefined;
+var fast = JSFix.run('"use strict"; var q = new Proxy({ a: 1 }, { get: function (t, k) { return t[k] * 2; } }); window.__fastProxy = q.a;', '{}');
+var fastLast = JSFix.last();
+window.Proxy = saved;
+(0, eval)(fast);
+var fastOk = fastLast === 'stand-in' && /^"use strict"/.test(fast) && window.__fastProxy === 2;
+lines.push((fastOk ? 'OK   ' : 'FAIL ') + 'text path for parsed scripts' + (fastOk ? '' : ': ' + fastLast + ' ' + window.__fastProxy + ' ' + fast.slice(0, 120)));
+if (fastOk) pass++;
+// BigInt: an integer Number for scripts that call it without looking first
+var bi = (0, eval)(JSFix.transpile('(function () { return [BigInt(10) * 2, 10n + 5n, typeof BigInt, BigInt.asUintN(8, 257), BigInt("-0x10"), 0x1fn]; })();', { bigint: true }));
+var biOk = JSON.stringify(bi) === JSON.stringify([20, 15, 'function', 1, -16, 31]);
+lines.push((biOk ? 'OK   ' : 'FAIL ') + 'BigInt stand-in' + (biOk ? '' : ': ' + JSON.stringify(bi)));
+if (biOk) pass++;
+// globalThis.BigInt / window.BigInt / self.BigInt reach the stand-in too (Google Maps' app module starts with
+// globalThis.BigInt(0)); typeof globalThis.BigInt stays the engine's - in both paths
+var savedGBI = window.BigInt, gbi, gfast;
+window.BigInt = undefined;
+try {
+  gbi = (0, eval)(JSFix.transpile('(function () { return [globalThis.BigInt(0), window.BigInt.asUintN(8, 257), self.BigInt("5") + 1, typeof globalThis.BigInt, 2n]; })();', { bigint: true }));
+  gfast = JSFix.run('window.__fastGBigInt = [globalThis.BigInt(7) + 1, typeof window.BigInt];', '{}');
+  (0, eval)(gfast);
+} catch (e) { gbi = 'threw ' + e.message; }
+window.BigInt = savedGBI;
+var gbiOk = JSON.stringify(gbi) === JSON.stringify([0, 1, 6, 'undefined', 2]) && JSON.stringify(window.__fastGBigInt) === JSON.stringify([8, 'undefined']);
+lines.push((gbiOk ? 'OK   ' : 'FAIL ') + 'globalThis.BigInt through the stand-in' + (gbiOk ? '' : ': ' + JSON.stringify(gbi) + ' ' + JSON.stringify(window.__fastGBigInt)));
+if (gbiOk) pass++;
+var savedBigInt = window.BigInt;
+window.BigInt = undefined;
+var fastBi = JSFix.run('window.__fastBigInt = BigInt("0x10") + 1;', '{}');
+window.BigInt = savedBigInt;
+(0, eval)(fastBi);
+var fastBiOk = window.__fastBigInt === 17;
+lines.push((fastBiOk ? 'OK   ' : 'FAIL ') + 'BigInt text path' + (fastBiOk ? '' : ': ' + window.__fastBigInt + ' ' + fastBi.slice(0, 120)));
+if (fastBiOk) pass++;
+// framer-motion's guard `if ("u" < typeof Proxy) return fallback;` right before `new Proxy(...)` asks about the
+// stand-in on an engine without Proxy (text path and lowered path)
+var FRAMER = 'function B(c) { return "C:" + c; } function mk() { if ("u" < typeof Proxy) return B; var cache = {}; return new Proxy(function (c) { return B(c); }, { get: function (t, k) { return k === "create" ? B : (cache[k] || (cache[k] = B(k))); } }); } var m = mk(); ';
+var framerRuns = [['framer guard, text path', FRAMER + 'window.__framer = [m.div, m.create("x"), typeof m.span];'],
+                  ['framer guard, lowered path', FRAMER + 'let lw = () => [m.div, m.create("x"), typeof m.span]; window.__framer = lw();']];
+framerRuns.forEach(function (fr) {
+  var savedProxy = window.Proxy, out = '', ok = false, info = '';
+  window.Proxy = undefined;
+  // (force: this engine parses `let` and arrows itself, the old one would not)
+  try { out = JSFix.run(fr[1], /lowered/.test(fr[0]) ? '{"force":true}' : '{}'); info = JSFix.last(); } catch (e) { info = 'threw ' + e.message; }
+  window.Proxy = savedProxy;
+  try { window.__framer = null; (0, eval)(out || fr[1]); ok = JSON.stringify(window.__framer) === JSON.stringify(['C:div', 'C:x', 'string']); } catch (e2) { info += ' eval ' + e2.message; }
+  lines.push((ok ? 'OK   ' : 'FAIL ') + fr[0] + (ok ? '' : ': ' + info + ' ' + JSON.stringify(window.__framer) + ' ' + out.slice(0, 160)));
+  if (ok) pass++;
+});
+// `sym in obj` with a polyfilled Symbol (core-js on the old engine puts an accessor per symbol on Object.prototype):
+// the lowered code asks __br_in, which looks below Object.prototype
+(function () {
+  var RealSymbol = window.Symbol, ok = false, info = '';
+  var FakeSym = function (d) { var s = Object.create(FakeSym.prototype), tag = 'Symbol(' + d + ')_' + Math.random(); s._tag = tag; Object.defineProperty(Object.prototype, tag, { configurable: true, set: function (v) { Object.defineProperty(this, tag, { value: v, configurable: true, writable: true }); } }); return s; };
+  FakeSym.prototype.toString = function () { return this._tag; };
+  var code = '(function () { var s = Symbol("sb"); var a = {}, b = {}; b[s] = 1; class C {} return [s in a, s in b, "x" in a, s in new C()]; })()';
+  try {
+    window.Symbol = FakeSym;
+    var got = (0, eval)(JSFix.transpile(code, { force: true }));
+    ok = JSON.stringify(got) === JSON.stringify([false, true, false, false]);
+    info = JSON.stringify(got);
+  } catch (e) { info = 'error ' + e.message; }
+  window.Symbol = RealSymbol;
+  lines.push((ok ? 'OK   ' : 'FAIL ') + 'symbol in with a polyfilled Symbol' + (ok ? '' : ': ' + info));
+  if (ok) pass++;
+})();
+CASES.length += 8;
+document.getElementById('out').textContent = lines.join('\n');
+document.title = 'proxy ' + pass + '/' + CASES.length;
+</script>
+</body>
+</html>

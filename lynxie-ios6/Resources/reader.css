@@ -1,0 +1,236 @@
+* {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-text-size-adjust: none;
+}
+
+body {
+    margin: 0;
+    padding: 12px 14px 40px 14px;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    background-color: #faf8f5;
+    color: #222222;
+}
+
+/* Typography variants */
+body.font-serif {
+    font-family: Georgia, "Times New Roman", Times, serif;
+}
+body.font-mono {
+    font-family: "Courier New", Courier, Menlo, monospace;
+}
+
+/* Size variants */
+body.size-small { font-size: 14px; line-height: 1.5; }
+body.size-medium { font-size: 16px; line-height: 1.55; }
+body.size-large { font-size: 19px; line-height: 1.6; }
+body.size-xlarge { font-size: 22px; line-height: 1.65; }
+
+/* Themes */
+body.theme-paper {
+    background-color: #faf8f5;
+    color: #1f1f1f;
+}
+body.theme-paper a { color: #0c5cad; }
+body.theme-paper a:visited { color: #7b3294; }
+body.theme-paper blockquote { border-left-color: #c4b9a3; background: #f3efe6; }
+body.theme-paper pre, body.theme-paper code { background: #efece5; color: #2e2a24; }
+
+body.theme-night {
+    background-color: #16171a;
+    color: #e2e4e8;
+}
+body.theme-night a { color: #58a6ff; }
+body.theme-night a:visited { color: #bc8cff; }
+body.theme-night blockquote { border-left-color: #384252; background: #1f232b; color: #c0c4cc; }
+body.theme-night pre, body.theme-night code { background: #222731; color: #79c0ff; }
+body.theme-night .lx-img-box { background: #232730; border-color: #3b4252; color: #9aa0ac; }
+body.theme-night input[type="text"], body.theme-night input[type="search"] { background: #222630; color: #fff; border-color: #404856; }
+body.theme-night input[type="submit"], body.theme-night button { background: #2d3340; color: #58a6ff; border-color: #444c5c; }
+
+body.theme-green {
+    background-color: #050a04;
+    color: #33ff55;
+    font-family: "Courier New", Courier, Menlo, monospace;
+}
+body.theme-green a { color: #7aff95; text-decoration: underline; }
+body.theme-green a:visited { color: #40cc60; }
+body.theme-green blockquote { border-left-color: #228833; background: #0c180a; }
+body.theme-green pre, body.theme-green code { background: #0c180a; color: #88ffaa; }
+body.theme-green .lx-img-box { background: #0c180a; border-color: #228833; color: #55dd77; }
+body.theme-green input { background: #0c180a; color: #33ff55; border: 1px solid #33ff55; }
+
+body.theme-amber {
+    background-color: #0a0803;
+    color: #ffb31a;
+    font-family: "Courier New", Courier, Menlo, monospace;
+}
+body.theme-amber a { color: #ffd166; text-decoration: underline; }
+body.theme-amber a:visited { color: #cc8811; }
+body.theme-amber blockquote { border-left-color: #885511; background: #1a1205; }
+body.theme-amber pre, body.theme-amber code { background: #1a1205; color: #ffe082; }
+body.theme-amber .lx-img-box { background: #1a1205; border-color: #885511; color: #ffb31a; }
+body.theme-amber input { background: #1a1205; color: #ffb31a; border: 1px solid #ffb31a; }
+
+/* Structural tags */
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.25;
+    margin-top: 1.1em;
+    margin-bottom: 0.4em;
+    font-weight: 700;
+}
+h1 { font-size: 1.45em; border-bottom: 1px solid rgba(128,128,128,0.25); padding-bottom: 4px; }
+h2 { font-size: 1.25em; border-bottom: 1px solid rgba(128,128,128,0.15); padding-bottom: 3px; }
+h3 { font-size: 1.12em; }
+h4, h5, h6 { font-size: 1.0em; }
+
+p {
+    margin-top: 0;
+    margin-bottom: 0.9em;
+}
+
+a {
+    color: #0c5cad;
+    text-decoration: underline;
+    word-break: break-word;
+}
+
+.lx-num {
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #888;
+    margin-right: 3px;
+    text-decoration: none !important;
+}
+
+blockquote {
+    margin: 0.8em 0;
+    padding: 8px 12px;
+    border-left: 4px solid #aaa;
+    border-radius: 2px;
+}
+
+pre, code {
+    font-family: "Courier New", Courier, Menlo, monospace;
+    font-size: 0.9em;
+    border-radius: 3px;
+}
+
+code {
+    padding: 1px 4px;
+}
+
+pre {
+    padding: 10px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+ul, ol {
+    margin-top: 0.2em;
+    margin-bottom: 0.9em;
+    padding-left: 24px;
+}
+
+li {
+    margin-bottom: 0.35em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+    font-size: 0.92em;
+}
+
+th, td {
+    border: 1px solid rgba(128,128,128,0.3);
+    padding: 6px 8px;
+    text-align: left;
+}
+
+th {
+    background-color: rgba(128,128,128,0.12);
+    font-weight: bold;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid rgba(128,128,128,0.3);
+    margin: 1.2em 0;
+}
+
+/* Image Tap-to-Load and Inline styling */
+.lx-img-box {
+    display: block;
+    margin: 8px 0;
+    padding: 8px 12px;
+    background: #edeae2;
+    border: 1px dashed #999;
+    border-radius: 4px;
+    text-decoration: none !important;
+    color: #444;
+    font-size: 0.88em;
+}
+.lx-img-box:active {
+    background: #dcd7cc;
+}
+.lx-img-box-loaded {
+    display: block;
+    margin: 8px 0;
+    text-align: center;
+}
+.lx-img-icon {
+    font-weight: bold;
+    margin-right: 4px;
+}
+.lx-img-rendered {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+    margin: 6px 0;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* Forms */
+form {
+    margin: 1em 0;
+    padding: 8px;
+    background: rgba(128,128,128,0.06);
+    border: 1px solid rgba(128,128,128,0.2);
+    border-radius: 5px;
+}
+input[type="text"], input[type="search"], input[type="password"], input[type="email"], select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 4px 0 8px 0;
+    font-size: 15px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+input[type="submit"], button {
+    padding: 7px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    background: #f0f0f0;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Header badge on the page */
+.lx-header {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+    font-size: 0.82em;
+    color: #777;
+    display: block;
+}

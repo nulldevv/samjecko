@@ -1,0 +1,9 @@
+Package: com.ios6.tailscale
+Name: MeshNet
+Version: 0.1.1
+Architecture: iphoneos-arm
+Description: Classic iOS 6 Mesh VPN & WireGuard client: monitor mesh nodes, ping, diagnostics, exit nodes, DERP benchmark and WireGuard profiles.
+Maintainer: Developer
+Author: Developer
+Section: Networking
+Depends: firmware (>= 5.0), firmware (<< 11.0)

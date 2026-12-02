@@ -1,0 +1,28 @@
+/* English localization for iOS 6 Modern Features */
+
+"iOS 6 Modern Features" = "iOS 6 Modern Features";
+"Enable All Features" = "Enable All Features";
+"Modules" = "Modules";
+"Information" = "Information";
+"Version" = "Version";
+"Author" = "Author";
+"Not Supported" = "Not Supported";
+"Control Center" = "Control Center";
+"Flashlight" = "Flashlight";
+"Wi-Fi" = "Wi-Fi";
+"Bluetooth" = "Bluetooth";
+"Battery" = "Battery";
+"Keyboard" = "Keyboard";
+"Text Handling" = "Text Handling";
+"Camera" = "Camera";
+"Privacy" = "Privacy";
+"File Management" = "File Management";
+"Silence Unknown Callers" = "Silence Unknown Callers";
+"Test Module" = "Test Module";
+"Requires Respring" = "Requires Respring";
+"Feature Enabled" = "Feature Enabled";
+"Feature Disabled" = "Feature Disabled";
+"Brightness" = "Brightness";
+"Do Not Disturb" = "Do Not Disturb";
+"Airplane Mode" = "Airplane Mode";
+"Rotation Lock" = "Rotation Lock";

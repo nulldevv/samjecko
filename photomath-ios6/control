@@ -1,0 +1,9 @@
+Package: com.ios6.shuttercalc
+Name: ShutterCalc
+Version: 1.0.8
+Architecture: iphoneos-arm
+Description: Camera math scanner and solver for iOS 5-10 with step-by-step solutions
+Maintainer: Developer
+Author: Developer
+Section: Education
+Depends: firmware (>= 5.0), firmware (<< 11.0)

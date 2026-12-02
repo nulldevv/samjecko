@@ -1,0 +1,14 @@
+.theos/
+_theos/
+packages/
+dist/
+build.log
+.DS_Store
+
+.theos/
+packages/
+dist/
+tools/local.json
+*.ipa
+*.deb
+*.log

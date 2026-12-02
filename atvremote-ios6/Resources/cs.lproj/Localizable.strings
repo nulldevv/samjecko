@@ -1,0 +1,27 @@
+"APP_NAME" = "TV Remote";
+"SETTINGS" = "Nastavení";
+"DONE" = "Hotovo";
+"SCAN" = "Hledat";
+"BUTTONS_MODE" = "Tlačítka";
+"TOUCHPAD_MODE" = "Touchpad";
+"BTN_BACK" = " Zpět";
+"BTN_HOME" = " Domů";
+"BTN_MENU" = " Menu";
+"KEYBOARD" = "Klávesnice";
+"SEND_TEXT" = "Odeslat text";
+"TYPE_TEXT_PLACEHOLDER" = "Zadejte text pro televizi...";
+"CANCEL" = "Zrušit";
+"SEND" = "Odeslat";
+"SEC_DISCOVERED_SCANNING" = "Nalezená zařízení (Hledám...)";
+"SEC_DISCOVERED" = "Nalezené televize v síti";
+"SEC_MANUAL" = "Ruční připojení";
+"SEC_PROTOCOL" = "Protokol dálkového ovládání";
+"SEC_STATUS" = "Stav zařízení";
+"SCANNING_WIFI" = "Prohledávám lokální Wi-Fi...";
+"NO_DEVICES" = "Žádná TV nenalezena (klepněte na Hledat)";
+"TV_HOST" = "IP adresa";
+"TV_PORT" = "Port";
+"PING_REACH" = "Odezva (Ping)";
+"TARGET_TV" = "Cílová TV";
+
+"The server closed the connection before the response was complete." = "Server ukončil spojení před přijetím celé odpovědi.";

@@ -1,0 +1,142 @@
+"app_title" = "PCAPiOS";
+"ok" = "OK";
+"cancel" = "Cancel";
+"clear" = "Actions";
+"copy" = "Copy";
+"delete_rule" = "Delete Rule";
+"save_rule" = "Save Rule";
+
+"tab_traffic" = "Traffic";
+"tab_apps" = "Apps & Hosts";
+"tab_composer" = "Composer";
+"tab_settings" = "Settings";
+
+"capture_start" = "Start";
+"capture_stop" = "Stop";
+"status_capturing_on" = "Capturing ON";
+"status_capturing_off" = "Paused";
+"status_banner_fmt" = "%@  •  Proxy :%ld  •  %lu reqs (%@)";
+
+"search_placeholder" = "Search URL, host, argument, value, app...";
+"filter_all" = "All";
+"filter_get" = "GET";
+"filter_post" = "POST";
+"filter_https" = "HTTPS";
+"filter_errors" = "Errors";
+
+"empty_traffic_title" = "No Network Requests Yet";
+"empty_traffic_body" = "PCAPiOSHook is active. Open any app on your device (or set Wi-Fi HTTP Proxy to 127.0.0.1:8888) to inspect GET & POST requests, links, arguments, values, and headers.";
+"btn_load_sample" = "Load Sample Legacy Traffic";
+
+"traffic_actions_title" = "Traffic & App Filter";
+"show_all_apps" = "Show All Apps";
+"filter_app_fmt" = "App: %@ (%@)";
+
+"detail_title" = "Request";
+"detail_tab_args" = "Args";
+"detail_tab_overview" = "Overview";
+"detail_tab_req_body" = "Request";
+"detail_tab_resp_body" = "Response";
+
+"body_pretty" = "Formatted";
+"body_raw" = "Raw Text";
+"body_hex" = "Hex Dump";
+"empty_body" = "Empty body (0 bytes)";
+
+"sec_query_args" = "URL Query Arguments";
+"sec_post_args" = "POST / Body Arguments & Values";
+"sec_cookies" = "Cookies";
+"sec_links" = "Discovered Links & Endpoints";
+"sec_actions" = "Actions & Replay";
+"sec_summary" = "Request Overview";
+"sec_req_headers" = "Request Headers";
+"sec_resp_headers" = "Response Headers";
+"sec_curl" = "cURL Command (Tap to Copy)";
+"empty_args" = "None";
+
+"action_replay_tls" = "Replay with Modern TLS 1.2";
+"action_replaying_tls" = "Replaying via mbedTLS 1.2...";
+"action_open_composer" = "Edit & Test in Composer";
+"action_copy_curl" = "Copy as cURL Command";
+"action_copy_url" = "Copy Full URL";
+"action_copy_report" = "Share / Copy Full Report";
+"action_copy_value" = "Copy Value";
+"action_copy_key_value" = "Copy Name=Value";
+"action_redirect_host_fmt" = "Redirect Host (%@)...";
+"tap_link_hint" = "Tap to copy URL or open in Composer";
+
+"meta_app" = "Application";
+"meta_source" = "Capture Source";
+"meta_method_status" = "Method & Status";
+"meta_url" = "Full URL";
+"meta_host_port" = "Host & Port";
+"meta_path_query" = "Path & Query";
+"meta_tls" = "TLS / SNI / Cipher";
+"meta_mime" = "Content-Type";
+"meta_duration" = "Duration";
+"meta_size" = "Traffic Size";
+"meta_timestamp" = "Timestamp";
+
+"copied_alert" = "Copied to clipboard.";
+"replay_result_title" = "Modern TLS Replay";
+
+"apps_title" = "Apps & Hosts";
+"apps_segment_apps" = "Apps";
+"apps_segment_hosts" = "Hosts";
+"apps_segment_rewrites" = "Redirects";
+"sec_apps_fmt" = "Captured Applications (%lu)";
+"sec_hosts_fmt" = "Remote Hosts & Endpoints (%lu)";
+"sec_rewrites_fmt" = "Host Redirect Rules (%lu)";
+"apps_footer_default" = "Tap any application or host to inspect all of its GET/POST requests, arguments, values, and links.";
+"apps_footer_rewrites" = "Host Redirect Rules automatically redirect legacy app requests (in hooked apps and in Replay) from dead servers to your revival server.";
+"no_apps_title" = "No app traffic recorded yet";
+"no_apps_subtitle" = "Open another app or load sample traffic in the Traffic tab";
+"no_hosts_title" = "No remote hosts recorded yet";
+"rewrite_add" = "Add Host Redirect Rule...";
+"rewrite_add_subtitle" = "Redirect a defunct legacy domain to a revival server";
+"rewrite_tap_remove" = "Tap to delete redirect rule";
+"rewrite_prompt_msg" = "Enter redirect rule in format:\nold.host.com=new.host.com";
+"rewrite_single_msg_fmt" = "Redirect all requests from '%@' to replacement host:";
+"rewrite_saved_title" = "Redirect Rule Saved";
+
+"composer_title" = "Request Composer";
+"composer_send" = "Send Request";
+"composer_hide_kb" = "Done";
+"composer_method" = "HTTP Method";
+"composer_url" = "Request URL (with Query Arguments)";
+"composer_engine" = "TLS / Network Engine";
+"engine_mbedtls" = "mbedTLS 1.2 (Modern)";
+"engine_system" = "System (Legacy OS)";
+"composer_headers" = "Request Headers (Header: Value per line)";
+"composer_body" = "Request Body (Form Arguments or JSON)";
+"composer_tip" = "Embedded mbedTLS 1.2 bypasses iOS 5–9 SSL -1200 errors so you can test modern HTTPS endpoints directly.";
+"composer_sending_fmt" = "Sending %@ to %@...";
+"invalid_url" = "Invalid URL";
+
+"settings_title" = "Settings & Export";
+"settings_sec_capture" = "Capture Engines";
+"settings_sec_endpoints" = "Proxy & Collector Status";
+"settings_sec_export" = "Export & Traffic Tools";
+"settings_sec_about" = "About PCAPiOS";
+"settings_footer_capture" = "PCAPiOSHook.dylib captures NSURLConnection & NSURLSession requests inside iOS 5–10+ apps automatically. Background Keep-Alive keeps PCAPiOS active while you test other apps.";
+"settings_footer_proxy" = "For apps using raw sockets or another device on Wi-Fi, set HTTP Proxy in Wi-Fi Settings to 127.0.0.1:8888 (or the LAN IP above).";
+
+"setting_hook_enabled" = "In-App Substrate Hook";
+"setting_proxy_enabled" = "Local HTTP / CONNECT Proxy";
+"setting_bg_keepalive" = "Background Keep-Alive";
+"setting_capture_bodies" = "Capture Request & Response Bodies";
+"setting_verify_tls" = "Verify TLS Certificates";
+"setting_proxy_port" = "Loopback HTTP Proxy";
+"setting_lan_proxy" = "Wi-Fi LAN Proxy";
+"setting_spool_file" = "Hook Spool File";
+
+"setting_export_pcap" = "Export .PCAP File (Wireshark)";
+"setting_export_har" = "Export .HAR File (HTTP Archive)";
+"setting_export_json" = "Export JSON Session Dump";
+"setting_export_curl" = "Copy All as cURL Script";
+"setting_clear_all" = "Clear All Captured Traffic";
+"export_done_title" = "Export Complete";
+"sample_loaded_msg" = "Sample legacy app requests loaded into Traffic list.";
+"cleared_msg" = "All captured requests cleared.";
+"proxy_send_failed" = "The upstream connection closed while sending the request.";
+"proxy_upload_incomplete" = "The connection closed before the complete upload was forwarded.";

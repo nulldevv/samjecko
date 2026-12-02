@@ -1,0 +1,12 @@
+Package: com.local.ios6modernfeatures
+Name: iOS 6 Modern Features
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Modern system features backported to iOS 6. Includes Control Center-style toggles, flashlight, per-app data controls, battery stats, Low Power Mode, Focus/DND, privacy indicators, and more.
+Maintainer: Local Developer
+Author: Local Developer
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader
+Conflicts:
+Provides:
+Replaces:

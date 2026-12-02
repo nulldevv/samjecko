@@ -1,0 +1,9 @@
+Package: com.ios6.redditor
+Name: Reddie
+Version: 1.2.1
+Architecture: iphoneos-arm
+Description: Community discussion and forum reader for iOS 5-10. Browse popular and custom communities, search posts, read self-text threads, and view nested comments.
+Maintainer: Developer
+Author: Developer
+Section: Social
+Depends: firmware (>= 5.0), firmware (<< 11.0)

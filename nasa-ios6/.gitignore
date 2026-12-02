@@ -1,0 +1,13 @@
+build/
+packages/
+tools/local.json
+proxy/cache/
+*.ipa
+
+.theos/
+packages/
+dist/
+tools/local.json
+*.ipa
+*.deb
+*.log

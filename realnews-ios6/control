@@ -1,0 +1,9 @@
+Package: com.ios6.realnews
+Name: RealNews
+Version: 1.0.13
+Architecture: iphoneos-arm
+Description: RSS and Atom feed reader for iOS 6 with support for all XML fields and custom metadata
+Maintainer: Developer
+Author: Developer
+Section: News
+Depends: firmware (>= 5.0), firmware (<< 11.0)

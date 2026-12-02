@@ -1,0 +1,17 @@
+/* Kicker – English. Keys are the English strings themselves; this file mainly documents them. */
+
+"Live" = "Live";
+"Categories" = "Categories";
+"Favorites" = "Favorites";
+"Search" = "Search";
+"Settings" = "Settings";
+"Cancel" = "Cancel";
+"OK" = "OK";
+"Try Again" = "Try Again";
+"LIVE" = "LIVE";
+"Offline" = "Offline";
+"Quality" = "Quality";
+"Auto" = "Auto";
+"Audio only" = "Audio only";
+
+"The server closed the connection before the response was complete." = "The server closed the connection before the response was complete.";

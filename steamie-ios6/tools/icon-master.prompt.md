@@ -1,0 +1,7 @@
+# Selected Steamie icon — Classic Blue
+
+Generated with the built-in image_gen tool on 2026-10-28. The user selected the first concept and authorized applying it to the app and publishing it on the Cydia repository. `icon-master.png` is the original selected output. The asset pipeline only resizes it and preserves rounded-corner alpha.
+
+Prompt:
+
+Use case: stylized-concept. Create ONE finished square app icon concept for Steamie, an independent Steam client for classic iOS. Authentic premium iOS 6 / 2012 App Store icon aesthetic: a deep navy to royal blue enamel rounded-square tile with the classic iOS 6 rounded corner radius, a broad restrained curved glass reflection across its upper half, subtle edge bevel and carefully controlled depth. Large clean white/silver Steam connecting-rod emblem, two circular pivot joints joined by the diagonal mechanical arm, instantly recognizable as the Steam emblem, optically centered with beautifully balanced negative space. The emblem should look precise and solid, not like a rough drawing, chain links or an unfinished sketch. Front-on orthographic icon artwork, no perspective. Strong simple silhouette legible at 57px, high contrast and meticulous polished edges. One icon only, filling the canvas almost edge-to-edge; genuine transparent space only outside its rounded corners. No lettering, no numbers, no labels, no phone mockup, no presentation board, no watermark. Blue enamel and white emblem are the focus; avoid excessive tiny detail and modern flat design.

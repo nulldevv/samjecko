@@ -1,0 +1,9 @@
+Package: com.ios6.shutter
+Name: Gramify
+Version: 0.3.21
+Architecture: iphoneos-arm
+Description: Unofficial photo, video and chat client for iOS 5–10 (universal), in English and Czech: sign in with your account, home feed, stories and highlights, reels, profiles, likes, comments and direct messages with photos and voice messages.
+Maintainer: Developer
+Author: Developer
+Section: Social
+Depends: firmware (>= 5.0), firmware (<< 11.0)

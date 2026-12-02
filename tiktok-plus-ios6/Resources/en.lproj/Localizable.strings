@@ -1,0 +1,11 @@
+/* TikTak - English. The English text is the key everywhere, so this file is intentionally almost empty. */
+
+"This export contains conflicting login cookies. Export cookies for one TikTok account only." = "This export contains conflicting login cookies. Export cookies for one TikTok account only.";
+
+"Sign in from the Menu to use TikTok account actions." = "Sign in from the Menu to use TikTok account actions.";
+
+"%@ detected in Documents. The newest session file will be imported." = "%@ detected in Documents. The newest session file will be imported.";
+
+"Session verification timed out. Check your connection and try again." = "Session verification timed out. Check your connection and try again.";
+
+"The server closed the connection before the response was complete." = "The server closed the connection before the response was complete.";

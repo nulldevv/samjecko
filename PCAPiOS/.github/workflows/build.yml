@@ -1,0 +1,265 @@
+name: Build PCAPiOS (iOS 5-10 armv7 & iOS 14-17 arm64)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      compatibility_min:
+        description: "Override armv7 deployment target for an iOS compatibility audit (e.g. 5.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  COMPATIBILITY_MIN: ${{ inputs.compatibility_min }}
+  THEOS: /home/runner/theos
+  MBEDTLS_VERSION: "3.6.7"
+  THEOS_CACHE_KEY: theos-linux-clang11-sdk93-sdk165-v2
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ios6-armv7
+            scheme: ""
+            suffix: ""
+            artifact: PCAPiOS-packages
+          - name: ios14-arm64
+            scheme: rootless
+            suffix: "-arm64"
+            artifact: PCAPiOS-packages-arm64
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check HTTP chunk-size boundaries
+        run: python3 tools/check_http_chunk_size.py
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential fakeroot rsync curl perl zip unzip git libxml2 xz-utils python3-pil fonts-dejavu-core libplist-utils libtinfo5 librsvg2-bin || \
+          sudo apt-get install -y --no-install-recommends \
+            build-essential fakeroot rsync curl perl zip unzip git libxml2 xz-utils python3-pil fonts-dejavu-core libplist-utils librsvg2-bin
+
+      - name: Restore Theos cache
+        id: theos-cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/theos
+          key: ${{ env.THEOS_CACHE_KEY }}
+
+      - name: Install Theos, toolchain and the iOS 9.3 and 16.5 SDKs
+        if: steps.theos-cache.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/toolchain" "$THEOS/sdks"
+
+          echo "== toolchain =="
+          curl -sSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJ -C "$THEOS/toolchain/"
+          if [ ! -x "$THEOS/toolchain/linux/iphone/bin/clang" ]; then
+            CLANG=$(find "$THEOS/toolchain" -type f -name clang -path '*/bin/*' | head -n1)
+            echo "clang found at: $CLANG"
+            ROOT=$(dirname "$(dirname "$CLANG")")
+            mkdir -p "$THEOS/toolchain/linux"
+            ln -sfn "$ROOT" "$THEOS/toolchain/linux/iphone"
+          fi
+          ls -la "$THEOS/toolchain/linux/iphone/bin" | head -n 40
+
+          echo "== SDKs =="
+          RELEASE=$(curl -sS https://api.github.com/repos/theos/sdks/releases/latest)
+          for SDK in 9.3 16.5; do
+            SDK_URL=$(echo "$RELEASE" | grep -o "https://[^\"]*iPhoneOS${SDK}\.sdk[^\"]*" | head -n1 || true)
+            echo "SDK $SDK asset: $SDK_URL"
+            if [ -n "$SDK_URL" ]; then
+              curl -sSL "$SDK_URL" -o /tmp/sdk.archive
+              (tar -xJf /tmp/sdk.archive -C "$THEOS/sdks/" 2>/dev/null || tar -xzf /tmp/sdk.archive -C "$THEOS/sdks/" 2>/dev/null || unzip -q /tmp/sdk.archive -d "$THEOS/sdks/")
+            fi
+            if [ ! -d "$THEOS/sdks/iPhoneOS${SDK}.sdk" ]; then
+              echo "Falling back to sparse checkout of theos/sdks for $SDK"
+              rm -rf /tmp/sdks
+              git clone --depth=1 --filter=blob:none --sparse https://github.com/theos/sdks.git /tmp/sdks
+              (cd /tmp/sdks && git sparse-checkout set "iPhoneOS${SDK}.sdk")
+              mv "/tmp/sdks/iPhoneOS${SDK}.sdk" "$THEOS/sdks/"
+            fi
+          done
+          ls "$THEOS/sdks"
+
+      - name: Toolchain diagnostics
+        run: |
+          export PATH="$THEOS/toolchain/linux/iphone/bin:$THEOS/bin:$PATH"
+          which clang ld64 ldid || true
+          clang --version || true
+          ls "$THEOS/sdks"
+
+      - name: Fetch mbedTLS ${{ env.MBEDTLS_VERSION }}
+        run: |
+          set -e
+          curl -sSL "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-${MBEDTLS_VERSION}/mbedtls-${MBEDTLS_VERSION}.tar.bz2" -o /tmp/mbedtls.tar.bz2
+          rm -rf vendor/mbedtls && mkdir -p vendor/mbedtls
+          tar -xjf /tmp/mbedtls.tar.bz2 -C vendor/mbedtls --strip-components=1
+          mv vendor/mbedtls/include/mbedtls/mbedtls_config.h vendor/mbedtls/include/mbedtls/mbedtls_config_default.h
+          cp vendor/mbedtls_config_ios6.h vendor/mbedtls/include/mbedtls/mbedtls_config.h
+          echo "mbedTLS sources: $(ls vendor/mbedtls/library/*.c | wc -l)"
+
+      - name: Fetch CA bundle
+        run: |
+          curl -sSf https://curl.se/ca/cacert.pem -o Resources/cacert.pem
+          grep -c "BEGIN CERTIFICATE" Resources/cacert.pem
+
+      - name: Collect license texts
+        run: |
+          set -e
+          rm -rf Resources/licenses && mkdir -p Resources/licenses
+          cp LICENSE Resources/licenses/PCAPiOS-LICENSE.txt
+          cp THIRD-PARTY-NOTICES.md Resources/licenses/THIRD-PARTY-NOTICES.txt
+          cp vendor/mbedtls/LICENSE Resources/licenses/mbedtls-LICENSE.txt
+          ls -la Resources/licenses
+
+      - name: Generate icons and launch images
+        run: |
+          python3 tools/gen_assets.py Resources
+          python3 tools/check_icon_corners.py Resources
+
+      - name: Patch the iOS 9.3 SDK
+        run: |
+          set -e
+          TBIN="$THEOS/toolchain/linux/iphone/bin"
+          if [ -x /usr/bin/plistutil ]; then
+            ln -sf /usr/bin/plistutil "$TBIN/plistutil"
+          fi
+          SDK="$THEOS/sdks/iPhoneOS9.3.sdk"
+          LIBSYS="$SDK/usr/lib/libSystem.tbd"
+          test -f "$LIBSYS"
+          for lib in $(grep -o "/usr/lib/system/lib[A-Za-z0-9_]*\.dylib" "$LIBSYS" | sort -u); do
+            base="${lib%.dylib}"
+            if [ ! -f "$SDK$base.tbd" ] && [ ! -f "$SDK$lib" ]; then
+              mkdir -p "$(dirname "$SDK$base.tbd")"
+              printf -- '---\narchs:           [ armv7, armv7s, arm64 ]\nplatform:        ios\ninstall-name:    %s\ncurrent-version: 1.0\ncompatibility-version: 1.0\nexports:\n  - archs:           [ armv7, armv7s, arm64 ]\n    symbols:         [ ]\n...\n' "$lib" > "$SDK$base.tbd"
+            fi
+          done
+
+          LIBC="$SDK/usr/lib/system/libsystem_c.tbd"
+          ADD=""
+          for sym in _memcpy _memset _memmove _memcmp _memchr _strchr _strcmp _strncmp _strlen _strnlen _bzero \
+                     _strcpy _strncpy _strcat _strlcpy _strlcat _strstr _strrchr _strdup _memset_s _memset_pattern4 \
+                     _memset_pattern8 _memset_pattern16 _strncasecmp _strcasecmp; do
+            if ! grep -Eq "[[ ,]${sym}[], ]" "$LIBC" "$SDK/usr/lib/system/libsystem_platform.tbd"; then
+              ADD="${ADD}${sym}, "
+            fi
+          done
+          if [ -n "$ADD" ]; then
+            sed -i "0,/symbols:            \[ /s//symbols:            [ ${ADD}/" "$LIBC"
+          fi
+
+      - name: Build (${{ matrix.name }})
+        run: |
+          set -eo pipefail
+          export PATH="$THEOS/toolchain/linux/iphone/bin:$THEOS/bin:$PATH"
+          if [ -n "${{ matrix.scheme }}" ]; then export THEOS_PACKAGE_SCHEME="${{ matrix.scheme }}"; fi
+          make clean || true
+          EXTRA=()
+          if [ -z "${{ matrix.scheme }}" ] && [ -n "$COMPATIBILITY_MIN" ]; then
+            case "$COMPATIBILITY_MIN" in 4.3|5.0|5.1|6.0) ;; *) exit 2 ;; esac
+            EXTRA+=("TARGET=iphone:clang:9.3:$COMPATIBILITY_MIN")
+          fi
+          make package FINALPACKAGE=1 "${EXTRA[@]}" -j"$(nproc)" -k 2>&1 | tee build.log
+          APP=$(find .theos/_ -type d -name PCAPiOS.app | head -n1)
+          test -n "$APP"
+          echo "APP=$APP" >> "$GITHUB_ENV"
+          ls -la "$APP"
+          lipo -info "$APP/PCAPiOS" 2>/dev/null || true
+          ls -la packages/
+
+      - name: Make IPA
+        run: |
+          set -e
+          export PATH="$THEOS/toolchain/linux/iphone/bin:$THEOS/bin:$PATH"
+          VERSION=$(grep '^Version:' control | cut -d' ' -f2)
+          mkdir -p packages
+          if [ -z "${{ matrix.scheme }}" ]; then
+            python3 tools/legacy_ipa.py "$APP" "packages/PCAPiOS-$VERSION.ipa"
+          else
+            LDID=$(command -v ldid || find "$THEOS" -type f -name ldid | head -n1)
+            "$LDID" -S "$APP/PCAPiOS"
+            rm -rf /tmp/ipa && mkdir -p /tmp/ipa/Payload
+            cp -a "$APP" /tmp/ipa/Payload/
+            (cd /tmp/ipa && zip -qr9 "$GITHUB_WORKSPACE/packages/PCAPiOS-$VERSION${{ matrix.suffix }}.ipa" Payload)
+          fi
+          ls -la packages/
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            packages/*.ipa
+            packages/*.deb
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ matrix.name }}
+          path: build.log
+          if-no-files-found: ignore
+
+  release:
+    name: Publish GitHub Release
+    needs: [ build ]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Download armv7 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: PCAPiOS-packages
+          path: dist
+
+      - name: Download arm64 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: PCAPiOS-packages-arm64
+          path: dist
+
+      - name: Publish rolling CI prerelease (branch push)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ci-build
+          name: "PCAPiOS Latest CI Build"
+          body: |
+            Automated build from commit ${{ github.sha }}.
+            - `com.ios6.pcapios_*_iphoneos-arm.deb` — Cydia package (app + `PCAPiOSHook.dylib` MobileSubstrate inspector) for jailbroken **iOS 5.0 – 10.3.4** (`armv7`)
+            - `PCAPiOS-*.ipa` — Standalone app bundle for **iOS 5.0 – 10.3.4** (AppSync Unified / Veteris)
+            - `com.ios6.pcapios_*_iphoneos-arm64.deb` — Rootless package for jailbroken **iOS 14 – 17** (`arm64`)
+            - `PCAPiOS-*-arm64.ipa` — Standalone app bundle for **iOS 14 – 17** (TrollStore / Sideloadly)
+          prerelease: true
+          files: |
+            dist/*.deb
+            dist/*.ipa
+
+      - name: Publish versioned release (v* tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "PCAPiOS ${{ github.ref_name }}"
+          generate_release_notes: true
+          prerelease: false
+          files: |
+            dist/*.deb
+            dist/*.ipa

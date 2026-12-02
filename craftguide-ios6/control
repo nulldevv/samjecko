@@ -1,0 +1,9 @@
+Package: com.ios6.craftguide
+Name: BlockGuide
+Version: 1.2.1
+Architecture: iphoneos-arm
+Description: Complete offline Sandbox Block Crafting & Survival Guide for iOS 5-10. Features interactive 3x3 crafting grid visualizer, mobs guide, block/item database, smelting & brewing tree, and fast search.
+Maintainer: Developer
+Author: Developer
+Section: Utilities
+Depends: firmware (>= 5.0), firmware (<< 11.0)

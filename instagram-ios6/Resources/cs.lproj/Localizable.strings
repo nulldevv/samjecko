@@ -1,0 +1,289 @@
+/* Login */
+"Sign in with your Instagram account" = "Přihlaste se svým Instagram účtem";
+"Username" = "Uživatelské jméno";
+"Password" = "Heslo";
+"Log In" = "Přihlásit se";
+"Enter your username and password." = "Zadejte uživatelské jméno a heslo.";
+"Login failed." = "Přihlášení se nezdařilo.";
+"Instagram didn't accept the sign-in from this app. Please try again in a few minutes." = "Instagram nepřijal přihlášení z této aplikace. Zkuste to prosím za pár minut znovu.";
+"Reason" = "Důvod";
+"Two-Factor Authentication" = "Dvoufaktorové ověření";
+"Enter the code from your authenticator app or SMS." = "Zadejte kód z ověřovací aplikace nebo SMS.";
+"Enter the code from your authenticator app." = "Zadejte kód z ověřovací aplikace.";
+"Enter the code Instagram sent you by text message." = "Zadejte kód, který vám Instagram poslal SMS zprávou.";
+"Instagram sent a code to confirm this sign-in, by e-mail or text message. Enter it here." = "Instagram poslal kód pro potvrzení tohoto přihlášení, e-mailem nebo SMS zprávou. Zadejte ho sem.";
+"Instagram sent a code to %@ to confirm this sign-in. Enter it here." = "Instagram poslal kód pro potvrzení tohoto přihlášení na %@. Zadejte ho sem.";
+"Instagram wants a code for this sign-in, but the next step didn't open. Try again in a few minutes, or confirm the sign-in in the Instagram app first." = "Instagram chce pro toto přihlášení kód, ale další krok se neotevřel. Zkuste to za pár minut znovu, nebo přihlášení nejdřív potvrďte v aplikaci Instagram.";
+"Couldn't sign in. Please try again." = "Přihlášení se nepodařilo. Zkuste to prosím znovu.";
+"Details" = "Podrobnosti";
+"Code" = "Kód";
+"Verify" = "Ověřit";
+"Verification failed." = "Ověření se nezdařilo.";
+"Cancel" = "Zrušit";
+
+/* Feed */
+"%@ likes" = "%@ To se mi líbí";
+
+/* Profile */
+"Profile" = "Profil";
+"Posts" = "Příspěvky";
+"Followers" = "Sledující";
+"Following" = "Sledovaní";
+"Follow" = "Sledovat";
+"Requested" = "Žádost odeslána";
+"User not found." = "Uživatel nenalezen.";
+
+/* Stories */
+"Stories" = "Příběhy";
+
+/* Comments */
+"Comments" = "Komentáře";
+"Done" = "Hotovo";
+"Add a comment..." = "Přidejte komentář…";
+"Post" = "Odeslat";
+"Comment" = "Komentář";
+
+/* Search */
+"Search" = "Hledat";
+"Search users..." = "Hledat uživatele…";
+
+/* Settings */
+"Settings" = "Nastavení";
+"Account" = "Účet";
+"Network" = "Síť";
+"Not logged in" = "Nepřihlášen/a";
+"Log Out" = "Odhlásit se";
+"Are you sure?" = "Opravdu se chcete odhlásit?";
+"Verify TLS certificates" = "Ověřovat TLS certifikáty";
+"Clear search history" = "Vymazat historii hledání";
+"Search history cleared." = "Historie hledání vymazána.";
+
+/* Links */
+"Open a link" = "Otevřít odkaz";
+"That does not look like an Instagram link." = "To nevypadá jako odkaz na Instagram.";
+
+/* Errors */
+"Request failed (HTTP %ld)." = "Požadavek selhal (HTTP %ld).";
+"Unexpected response format." = "Neočekávaný formát odpovědi.";
+
+/* Tab bar */
+"Home" = "Domů";
+"Explore" = "Prozkoumat";
+"Activity" = "Aktivita";
+"Direct" = "Zprávy";
+"Message" = "Zpráva";
+"Refresh" = "Obnovit";
+
+/* Profile / grid */
+"This account is private" = "Tento účet je soukromý";
+"Follow this account to see their photos and videos." = "Sledujte tento účet, abyste viděli jeho fotky a videa.";
+"Couldn't load your profile." = "Nepodařilo se načíst váš profil.";
+"Saved" = "Uložené";
+"You haven't saved anything yet." = "Zatím jste nic neuložili.";
+"Nothing here yet." = "Zatím tu nic není.";
+"Nothing to explore right now." = "Zatím není co prozkoumat.";
+"Likes" = "To se mi líbí";
+"That post isn't available." = "Tento příspěvek není dostupný.";
+"Photo" = "Fotka";
+
+/* Activity */
+"No recent activity." = "Žádná nedávná aktivita.";
+
+/* Feed / explore */
+"Suggested for you" = "Navrhované pro vás";
+"Couldn't load the feed." = "Feed se nepodařilo načíst.";
+"Reels" = "Reels";
+"Couldn't load the story." = "Příběh se nepodařilo načíst.";
+"This story is no longer available." = "Tento příběh už není dostupný.";
+
+/* Direct messages */
+"No messages yet." = "Zatím žádné zprávy.";
+"Shared a post by %@" = "Sdílel(a) příspěvek od %@";
+"Video" = "Video";
+"Voice" = "Hlasovka";
+"Message..." = "Zpráva…";
+"Send" = "Odeslat";
+"The message didn't send." = "Zprávu se nepodařilo odeslat.";
+"Shared a post" = "Sdílel(a) příspěvek";
+"Shared a story" = "Sdílel(a) příběh";
+"Voice message" = "Hlasová zpráva";
+"Sent a heart" = "Poslal(a) srdíčko";
+"Like" = "To se mi líbí";
+"Couldn't play the voice message." = "Hlasovou zprávu se nepodařilo přehrát.";
+"Unsupported message" = "Nepodporovaná zpráva";
+"Seen" = "Zobrazeno";
+"Tap to view the photo" = "Klepnutím zobrazíte fotku";
+"Tap to view the video" = "Klepnutím zobrazíte video";
+"Opened photo" = "Otevřená fotka";
+"Opened video" = "Otevřené video";
+
+/* Challenge / checkpoint */
+"Verify it's you" = "Ověřte, že jste to vy";
+"Instagram needs to verify it's you. A code will be sent to your e-mail or phone." = "Instagram potřebuje ověřit, že jste to vy. Na váš e-mail nebo telefon bude zaslán kód.";
+"Enter the code Instagram sent to your email or phone." = "Zadejte kód, který vám Instagram poslal e-mailem nebo na telefon.";
+"Where should we send the code?" = "Kam máme poslat kód?";
+"Email" = "E-mail";
+"Text message" = "SMS";
+"That code didn't work. Try again." = "Tento kód nefunguje. Zkuste to znovu.";
+"There is no pending verification." = "Není žádné čekající ověření.";
+"Instagram wants to check it's you." = "Instagram chce ověřit, že jste to vy.";
+"Your session expired. Please log in again." = "Platnost přihlášení vypršela. Přihlaste se prosím znovu.";
+"Instagram asked for a security check. Verify here with a code sent to your e-mail or phone, or confirm it in the Instagram app or on instagram.com and try again." = "Instagram vyžaduje bezpečnostní kontrolu. Ověřte se zde kódem zaslaným na e-mail nebo telefon, nebo to potvrďte v aplikaci Instagram či na instagram.com a zkuste to znovu.";
+"Instagram still asks for a check it can't do here. Confirm it in the Instagram app or on instagram.com, then try again." = "Instagram stále vyžaduje kontrolu, kterou tu nelze dokončit. Potvrďte ji v aplikaci Instagram nebo na instagram.com a zkuste to znovu.";
+"Was this you?" = "Byli jste to vy?";
+"Instagram noticed unusual activity on this account. Confirm that it was you to continue." = "Instagram zaznamenal na tomto účtu neobvyklou aktivitu. Pokračujte potvrzením, že jste to byli vy.";
+"Enter the code Instagram sent to %@." = "Zadejte kód, který Instagram poslal na %@.";
+"It was me" = "Byl(a) jsem to já";
+"Verified. Loading again." = "Ověřeno. Načítám znovu.";
+"Verified. Please log in again." = "Ověřeno. Přihlaste se prosím znovu.";
+"The password you entered is incorrect." = "Zadané heslo je nesprávné.";
+"Your version of Instagram is out of date." = "Tvoje verze Instagramu je zastaralá.";
+"That username doesn't belong to an account." = "Toto uživatelské jméno nepatří žádnému účtu.";
+
+/* Links / external */
+"Copy link" = "Kopírovat odkaz";
+"Open in Safari" = "Otevřít v Safari";
+"Open in Surfari" = "Otevřít v Surfari";
+"Open in Tubie" = "Otevřít v Tubie";
+"Open in Twitcher" = "Otevřít v Twitcher";
+"Open in Kicker" = "Otevřít v Kicker";
+
+/* Relative dates */
+"just now" = "právě teď";
+"yesterday" = "včera";
+"%ld min" = "%ld min";
+"%ld min ago" = "před %ld min";
+"%ld h ago" = "před %ld h";
+"%ld days ago" = "před %ld dny";
+"%@ viewers" = "%@ diváků";
+"The live stream ended." = "Živé vysílání skončilo.";
+
+/* Network / TLS errors */
+"OK" = "OK";
+"Cancelled" = "Zrušeno";
+"Connection failed." = "Připojení se nezdařilo.";
+"Connection lost." = "Spojení přerušeno.";
+"connection timed out" = "vypršel čas spojení";
+"Content decoding failed." = "Dekódování obsahu selhalo.";
+"Could not connect to %@: %@" = "Nepodařilo se připojit k %@: %@";
+"Could not resolve %@ (%s). Is the device online?" = "Nepodařilo se přeložit %@ (%s). Je zařízení online?";
+"Receiving the response failed: %@" = "Příjem odpovědi selhal: %@";
+"Sending the request failed." = "Odeslání požadavku selhalo.";
+"Sending the request failed: %@" = "Odeslání požadavku selhalo: %@";
+"The server closed the connection without responding." = "Server zavřel spojení bez odpovědi.";
+"The server closed the connection before the response was complete." = "Server zavřel spojení před dokončením odpovědi.";
+"The server sent an invalid response." = "Server poslal neplatnou odpověď.";
+"The server stopped responding (timeout)." = "Server přestal odpovídat (vypršel čas).";
+"Unexpected response: %@" = "Neočekávaná odpověď: %@";
+"Server certificate rejected: %@. %@" = "Certifikát serveru odmítnut: %@. %@";
+"Certificate verification can be turned off in Settings." = "Ověřování certifikátu lze vypnout v Nastavení.";
+"Check the date and time of this device." = "Zkontrolujte datum a čas tohoto zařízení.";
+"The certificate bundle is missing, cannot verify the server." = "Chybí svazek certifikátů, server nelze ověřit.";
+"TLS handshake failed: %@" = "TLS handshake selhal: %@";
+"TLS handshake timed out." = "Vypršel čas TLS handshake.";
+
+/* Hashtags, links in texts */
+"%@ posts" = "Příspěvky: %@";
+"Search users or #hashtags" = "Hledat uživatele nebo #hashtagy";
+"No posts with this hashtag yet." = "S tímto hashtagem zatím nejsou žádné příspěvky.";
+"This post is no longer available." = "Tento příspěvek už není dostupný.";
+
+/* Sharing a post */
+"Share" = "Sdílet";
+"Send to" = "Poslat komu";
+"Write a message..." = "Napsat zprávu...";
+"Copy Link" = "Kopírovat odkaz";
+"Share via..." = "Sdílet přes...";
+"Link copied" = "Odkaz zkopírován";
+"Recent" = "Nedávné";
+"Results" = "Výsledky";
+"Group" = "Skupina";
+"No chats yet." = "Zatím žádné konverzace.";
+"No users found." = "Nikdo nenalezen.";
+"Sent" = "Odesláno";
+"The post didn't send." = "Příspěvek se nepodařilo odeslat.";
+
+/* Direct: photos and voice messages */
+"Take Photo" = "Pořídit fotku";
+"Choose Existing" = "Vybrat existující";
+"Photo ready to send" = "Fotka připravená k odeslání";
+"Remove" = "Odebrat";
+"Recording" = "Nahrávání";
+"Ready to send" = "Připraveno k odeslání";
+"Too short" = "Příliš krátké";
+"The upload failed." = "Nahrání se nezdařilo.";
+"The microphone could not be started." = "Mikrofon se nepodařilo spustit.";
+"Gramify can't use the microphone. Allow it in Settings > Privacy > Microphone." = "Gramify nemá přístup k mikrofonu. Povolte ho v Nastavení > Soukromí > Mikrofon.";
+
+/* Requests */
+"Follow requests" = "Žádosti o sledování";
+"%@ and others" = "%@ a další";
+"Confirm" = "Potvrdit";
+"Delete" = "Smazat";
+"No requests." = "Žádné žádosti.";
+"Message requests" = "Žádosti o zprávy";
+"Accept the message request?" = "Přijmout žádost o zprávu?";
+"Accept" = "Přijmout";
+"Accepted" = "Přijato";
+"Something went wrong." = "Něco se nepovedlo.";
+
+/* Calls in a chat's history */
+"Call" = "Hovor";
+"Call started" = "Hovor začal";
+"Call ended" = "Hovor skončil";
+"Missed call" = "Zmeškaný hovor";
+"Video call" = "Videohovor";
+"Video call started" = "Videohovor začal";
+"Video call ended" = "Videohovor skončil";
+"Missed video call" = "Zmeškaný videohovor";
+
+/* Someone typing in a chat (the live connection) */
+"Typing..." = "Píše…";
+
+/* A message held in a chat: its menu, a reply, unsending */
+"Reply" = "Odpovědět";
+"Save" = "Uložit";
+"Unsend" = "Zrušit odeslání";
+"Reply to: %@" = "Odpověď na: %@";
+"“%@”" = "„%@“";
+"Unsend message?" = "Zrušit odeslání zprávy?";
+"It will be removed for everyone in the chat." = "Zmizí všem v tomto chatu.";
+"Couldn't unsend the message." = "Odeslání zprávy se nepodařilo zrušit.";
+
+/* Saving photos and videos into the photo library */
+"Save to Photos" = "Uložit do Fotek";
+"Saving..." = "Ukládám…";
+"Saved to Photos" = "Uloženo do Fotek";
+"Nothing to save" = "Není co uložit";
+"Couldn't save it." = "Uložit se to nepodařilo.";
+"This video can't be kept in the photo library of this device." = "Toto video nejde v knihovně fotek tohoto zařízení uložit.";
+"Gramify may not use your photos. Allow it in Settings > Privacy > Photos." = "Gramify nemá přístup k fotkám. Povolte ho v Nastavení > Soukromí > Fotky.";
+
+/* Settings: the look and the sounds */
+"Appearance" = "Vzhled";
+"Dark" = "Tmavý";
+"Light" = "Světlý";
+"Sounds" = "Zvuky";
+"Message sounds" = "Zvuky zpráv";
+
+"Data saver" = "Úsporné načítání";
+"Data saver details" = "Menší obrázky a videa, animované obrázky bez pohybu. Změna kvality se projeví při novém načtení obsahu.";
+"Chat theme" = "Vzhled chatu";
+"Chat theme local" = "Vzhled pouze pro tento chat na tomto zařízení";
+"Default theme" = "Výchozí vzhled";
+"Ocean" = "Oceán";
+"Forest" = "Les";
+"Lavender" = "Levandule";
+
+"Like message" = "To se mi líbí";
+"Unlike message" = "Zrušit To se mi líbí";
+"This message cannot be liked yet." = "Tuto zprávu zatím nelze označit srdíčkem.";
+"Instagram did not confirm the reaction." = "Instagram nepotvrdil reakci.";
+
+"Instagram paused requests. Try again in %ld min." = "Instagram pozastavil požadavky. Zkus to za %ld min.";
+
+/* An accepted outgoing item not yet seen in server history. */
+"Unconfirmed" = "Nepotvrzeno";
+
+/* A failed text retained because a newer draft is already in the composer. */
+"Failed" = "Neodesláno";

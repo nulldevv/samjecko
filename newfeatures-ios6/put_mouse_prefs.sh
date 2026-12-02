@@ -1,0 +1,2 @@
+#!/bin/bash
+scp -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -i /path/to/your/ssh-key /tmp/mouse_prefs.plist root@device.example.invalid:/var/mobile/Library/Preferences/jp.ashikase.mousesupport.plist

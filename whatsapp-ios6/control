@@ -1,0 +1,9 @@
+Package: com.ios6.wazzup
+Name: Wazzup (W.I.P)
+Version: 0.1.1
+Architecture: iphoneos-arm
+Description: Unofficial WhatsApp linked-device client for iOS 6 [W.I.P]: 1:1 voice and video calls, text and group chats, as a linked device like WhatsApp Web
+Maintainer: Developer
+Author: Developer
+Section: Social
+Depends: firmware (>= 6.0), firmware (<< 11.0)

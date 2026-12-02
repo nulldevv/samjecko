@@ -1,0 +1,9 @@
+Package: com.ios6.atvremote
+Name: TV Remote
+Version: 1.2.1
+Architecture: iphoneos-arm
+Description: Modern Android TV, Google TV, and Smart TV remote controller for iOS 5-10 with D-pad navigation, media buttons, touchpad mouse mode, remote keyboard text entry, and custom network protocol support.
+Maintainer: Developer
+Author: Developer
+Section: Utilities
+Depends: firmware (>= 5.0), firmware (<< 11.0)

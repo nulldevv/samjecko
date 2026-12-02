@@ -1,0 +1,11 @@
+var ptr = *(typedef void **)(0x3c01d2dc);
+var dladdr = dlsym(RTLD_DEFAULT, "dladdr");
+var dladdrFn = new Functor(dladdr, "i^v^v");
+var info = malloc(16);
+dladdrFn(ptr, info);
+var fname = *(typedef char **)(info);
+var sname = *(typedef char **)(info + 8);
+var out = "ptr: " + ptr + "\n";
+out += "fname: " + (fname ? [NSString stringWithUTF8String:fname] : "NONE") + "\n";
+out += "sname: " + (sname ? [NSString stringWithUTF8String:sname] : "NONE") + "\n";
+[out writeToFile:@"/tmp/lazy_target.txt" atomically:YES encoding:4 error:nil];

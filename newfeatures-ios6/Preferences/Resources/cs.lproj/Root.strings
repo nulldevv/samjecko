@@ -1,0 +1,28 @@
+/* Czech localization for iOS 6 Modern Features */
+
+"iOS 6 Modern Features" = "iOS 6 Modern Features";
+"Enable All Features" = "Povolit všechny funkce";
+"Modules" = "Moduly";
+"Information" = "Informace";
+"Version" = "Verze";
+"Author" = "Autor";
+"Not Supported" = "Nepodporováno";
+"Control Center" = "Řídicí centrum";
+"Flashlight" = "Svítilna";
+"Wi-Fi" = "Wi-Fi";
+"Bluetooth" = "Bluetooth";
+"Battery" = "Baterie";
+"Keyboard" = "Klávesnice";
+"Text Handling" = "Práce s textem";
+"Camera" = "Fotoaparát";
+"Privacy" = "Soukromí";
+"File Management" = "Správa souborů";
+"Silence Unknown Callers" = "Umístění neznámých volajících do hlasové schránky";
+"Test Module" = "Testovací modul";
+"Requires Respring" = "Vyžaduje respring";
+"Feature Enabled" = "Funkce zapnuta";
+"Feature Disabled" = "Funkce vypnuta";
+"Brightness" = "Jas";
+"Do Not Disturb" = "Nerušit";
+"Airplane Mode" = "Letový režim";
+"Rotation Lock" = "Zamknout rotaci";

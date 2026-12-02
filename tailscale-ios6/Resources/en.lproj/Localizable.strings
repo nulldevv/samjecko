@@ -1,0 +1,24 @@
+/* MeshNet for iOS 6 - English */
+"Machines" = "Machines";
+"Diagnostics" = "Diagnostics";
+"Exit Nodes" = "Exit Nodes";
+"Taildrop" = "File Drop";
+"Settings" = "Settings";
+"Connect Tailscale" = "Connect MeshNet";
+"MeshNet for iOS 6" = "MeshNet for iOS 6";
+"Tailscale Account" = "MeshNet Account";
+"Tailscale Addresses" = "Mesh Addresses";
+"Choose Tailscale Exit Node" = "Choose Exit Node";
+"All" = "All";
+"Online" = "Online";
+"Offline" = "Offline";
+"Shared" = "Shared";
+"Never" = "Never";
+"Just now" = "Just now";
+
+"This build can list your devices, but it cannot establish a Tailscale or Headscale VPN tunnel. No network routes were changed. Use a supported VPN client to reach private addresses." = "This build can list your devices, but it cannot establish a Tailscale or Headscale VPN tunnel. No network routes were changed. Use a supported VPN client to reach private addresses.";
+"Headscale rejected this API key. Create an API key with 'headscale apikeys create' on your server. A preauth key is for enrolling a VPN client and cannot be used here. Check whether the API key has expired." = "Headscale rejected this API key. Create an API key with 'headscale apikeys create' on your server. A preauth key is for enrolling a VPN client and cannot be used here. Check whether the API key has expired.";
+"Headscale API returned HTTP %ld. Check the server URL and its /api/v1 endpoint." = "Headscale API returned HTTP %ld. Check the server URL and its /api/v1 endpoint.";
+"Browse devices through the Tailscale or Headscale API. This build does not establish a VPN tunnel." = "Browse devices through the Tailscale or Headscale API. This build does not establish a VPN tunnel.";
+"Use an API key created with 'headscale apikeys create', not a preauth key. Enter the server's base URL, without /api/v1. This connects device management only, not a VPN tunnel." = "Use an API key created with 'headscale apikeys create', not a preauth key. Enter the server's base URL, without /api/v1. This connects device management only, not a VPN tunnel.";
+"This connection loads device information only. Private addresses require a working VPN connection provided separately." = "This connection loads device information only. Private addresses require a working VPN connection provided separately.";

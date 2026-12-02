@@ -1,0 +1,9 @@
+Package: com.ios6.pcapios
+Name: PCAPiOS
+Version: 1.0.7
+Architecture: iphoneos-arm
+Description: Network request inspector and packet capture utility for iOS 5-10 (like PCAPdroid): shows all device HTTP/HTTPS GET & POST requests, links, query arguments, form & JSON values, headers, and TLS SNI to help restore broken legacy apps and inspect unofficial clients. Includes a Substrate hook, local HTTP/CONNECT proxy, request replay over modern TLS, host rewriter, and PCAP/HAR/cURL export.
+Maintainer: Developer
+Author: Developer
+Section: Utilities
+Depends: mobilesubstrate, firmware (>= 5.0), firmware (<< 11.0)

@@ -1,0 +1,9 @@
+Package: com.ios6.tikieplus
+Name: TikTak+
+Version: 0.5.8
+Architecture: iphoneos-arm
+Description: Direct TikTok viewer with Explore, public profiles, video and photo playback, comments, saved posts and verified local session import. No helper server required; some TikTok account/search endpoints may be unavailable.
+Maintainer: Developer
+Author: Developer
+Section: Multimedia
+Depends: firmware (>= 6.0), firmware (<< 11.0)

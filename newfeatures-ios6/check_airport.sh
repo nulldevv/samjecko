@@ -1,0 +1,2 @@
+#!/bin/bash
+strings /path/to/theos/sdks/iPhoneOS6.1.sdk/System/Library/PrivateFrameworks/AirPortAssistant.framework/AirPortAssistant 2>/dev/null | grep -iE "class|interface|wifi|enable|disable|set|power|airport" | head -30

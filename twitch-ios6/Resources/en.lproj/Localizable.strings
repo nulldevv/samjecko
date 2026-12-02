@@ -1,0 +1,26 @@
+/* Twitcher – English. Keys are the English strings themselves; this file mainly documents them. */
+
+"Following" = "Following";
+"Live" = "Live";
+"Categories" = "Categories";
+"Search" = "Search";
+"Settings" = "Settings";
+"Cancel" = "Cancel";
+"OK" = "OK";
+"Try Again" = "Try Again";
+"LIVE" = "LIVE";
+"Offline" = "Offline";
+"Quality" = "Quality";
+"Auto" = "Auto";
+"Audio only" = "Audio only";
+"Send" = "Send";
+"Open in Safari" = "Open in Safari";
+"Open in Surfari" = "Open in Surfari";
+"Open in Tubie" = "Open in Tubie";
+"Open in Kicker" = "Open in Kicker";
+"Open in TikTak" = "Open in TikTak";
+"Copy link" = "Copy link";
+"Share…" = "Share…";
+"Links" = "Links";
+
+"The server closed the connection before the response was complete." = "The server closed the connection before the response was complete.";

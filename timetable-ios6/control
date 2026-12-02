@@ -1,0 +1,10 @@
+Package: com.ios6.timetable
+Name: TimeTable
+Version: 1.2.1
+Architecture: iphoneos-arm
+Description: Worldwide public transport and Russian commuter/suburban trains (Yandex.Raspisaniya + Transitous) for iOS 5-10: live departures with delays and platforms, journey planning, nearby stops, favourites.
+Maintainer: Developer
+Author: Developer
+Section: Utilities
+Depends: firmware (>= 5.0), firmware (<< 11.0)
+Icon: file:///Applications/TimeTable.app/Icon@2x.png

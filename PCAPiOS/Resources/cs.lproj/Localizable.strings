@@ -1,0 +1,142 @@
+"app_title" = "PCAPiOS";
+"ok" = "OK";
+"cancel" = "Zrušit";
+"clear" = "Akce";
+"copy" = "Kopírovat";
+"delete_rule" = "Smazat pravidlo";
+"save_rule" = "Uložit pravidlo";
+
+"tab_traffic" = "Provoz";
+"tab_apps" = "Aplikace";
+"tab_composer" = "Editor";
+"tab_settings" = "Nastavení";
+
+"capture_start" = "Spustit";
+"capture_stop" = "Zastavit";
+"status_capturing_on" = "Zachytávání ZAP";
+"status_capturing_off" = "Pozastaveno";
+"status_banner_fmt" = "%@  •  Proxy :%ld  •  %lu dotazů (%@)";
+
+"search_placeholder" = "Hledat URL, server, argument, hodnotu, appku...";
+"filter_all" = "Vše";
+"filter_get" = "GET";
+"filter_post" = "POST";
+"filter_https" = "HTTPS";
+"filter_errors" = "Chyby";
+
+"empty_traffic_title" = "Zatím žádné zachycené požadavky";
+"empty_traffic_body" = "PCAPiOSHook je aktivní. Otevři libovolnou aplikaci v zařízení (nebo nastav HTTP proxy u Wi-Fi na 127.0.0.1:8888) pro zobrazení GET a POST požadavků, odkazů, argumentů, hodnot a hlaviček.";
+"btn_load_sample" = "Načíst ukázkový provoz";
+
+"traffic_actions_title" = "Provoz a filtr aplikací";
+"show_all_apps" = "Zobrazit všechny aplikace";
+"filter_app_fmt" = "Aplikace: %@ (%@)";
+
+"detail_title" = "Požadavek";
+"detail_tab_args" = "Argumenty";
+"detail_tab_overview" = "Přehled";
+"detail_tab_req_body" = "Dotaz";
+"detail_tab_resp_body" = "Odpověď";
+
+"body_pretty" = "Formátované";
+"body_raw" = "Prostý text";
+"body_hex" = "Hex výpis";
+"empty_body" = "Prázdné tělo (0 bajtů)";
+
+"sec_query_args" = "Argumenty v URL (Query)";
+"sec_post_args" = "POST / Argumenty a hodnoty v těle";
+"sec_cookies" = "Cookies";
+"sec_links" = "Nalezené odkazy a endpointy";
+"sec_actions" = "Akce a znovuvyslání";
+"sec_summary" = "Přehled požadavku";
+"sec_req_headers" = "Hlavičky požadavku (Request)";
+"sec_resp_headers" = "Hlavičky odpovědi (Response)";
+"sec_curl" = "Příkaz cURL (Klepnutím zkopíruješ)";
+"empty_args" = "Žádné položky";
+
+"action_replay_tls" = "Znovu odeslat přes moderní TLS 1.2";
+"action_replaying_tls" = "Odesílám přes mbedTLS 1.2...";
+"action_open_composer" = "Upravit a otestovat v Editoru";
+"action_copy_curl" = "Kopírovat jako příkaz cURL";
+"action_copy_url" = "Kopírovat celou URL";
+"action_copy_report" = "Sdílet / kopírovat kompletní výpis";
+"action_copy_value" = "Kopírovat hodnotu";
+"action_copy_key_value" = "Kopírovat Klíč=Hodnota";
+"action_redirect_host_fmt" = "Přesměrovat server (%@)...";
+"tap_link_hint" = "Klepnutím zkopíruješ nebo otevřeš v Editoru";
+
+"meta_app" = "Aplikace";
+"meta_source" = "Zdroj zachycení";
+"meta_method_status" = "Metoda a stav";
+"meta_url" = "Celá URL";
+"meta_host_port" = "Server a port";
+"meta_path_query" = "Cesta a dotaz";
+"meta_tls" = "TLS / SNI / Šifra";
+"meta_mime" = "Content-Type";
+"meta_duration" = "Doba trvání";
+"meta_size" = "Velikost přenosu";
+"meta_timestamp" = "Časová značka";
+
+"copied_alert" = "Zkopírováno do schránky.";
+"replay_result_title" = "Výsledek moderního TLS";
+
+"apps_title" = "Aplikace a servery";
+"apps_segment_apps" = "Aplikace";
+"apps_segment_hosts" = "Servery";
+"apps_segment_rewrites" = "Přesměrování";
+"sec_apps_fmt" = "Zachycené aplikace (%lu)";
+"sec_hosts_fmt" = "Vzdálené servery a endpointy (%lu)";
+"sec_rewrites_fmt" = "Pravidla přesměrování serverů (%lu)";
+"apps_footer_default" = "Klepnutím na aplikaci nebo server zobrazíš všechny její GET/POST požadavky, argumenty, hodnoty a odkazy.";
+"apps_footer_rewrites" = "Pravidla přesměrování automaticky přesměrují požadavky starých aplikací (v aplikacích přes PCAPiOSHook i při opakování) z nefunkčních serverů na tvůj oživovací server.";
+"no_apps_title" = "Zatím žádný provoz aplikací";
+"no_apps_subtitle" = "Otevři jinou aplikaci nebo načti ukázkový provoz na kartě Provoz";
+"no_hosts_title" = "Zatím žádné zaznamenané servery";
+"rewrite_add" = "Přidat pravidlo přesměrování...";
+"rewrite_add_subtitle" = "Přesměrovat nefunkční starou doménu na nový server";
+"rewrite_tap_remove" = "Klepnutím pravidlo smažeš";
+"rewrite_prompt_msg" = "Zadej pravidlo ve tvaru:\nstary.server.cz=novy.server.cz";
+"rewrite_single_msg_fmt" = "Přesměrovat všechny požadavky ze serveru '%@' na:";
+"rewrite_saved_title" = "Pravidlo uloženo";
+
+"composer_title" = "Editor požadavků";
+"composer_send" = "Odeslat požadavek";
+"composer_hide_kb" = "Hotovo";
+"composer_method" = "HTTP metoda";
+"composer_url" = "URL požadavku (včetně query argumentů)";
+"composer_engine" = "TLS / Síťová vrstva";
+"engine_mbedtls" = "mbedTLS 1.2 (Moderní)";
+"engine_system" = "Systémové (Staré OS)";
+"composer_headers" = "Hlavičky požadavku (Hlavička: Hodnota na řádek)";
+"composer_body" = "Tělo požadavku (Formulářové argumenty nebo JSON)";
+"composer_tip" = "Vestavěné mbedTLS 1.2 obchází chyby SSL -1200 na iOS 5–9, takže můžeš přímo testovat dnešní HTTPS API.";
+"composer_sending_fmt" = "Odesílám %@ na %@...";
+"invalid_url" = "Neplatná URL adresa";
+
+"settings_title" = "Nastavení a export";
+"settings_sec_capture" = "Metody zachytávání";
+"settings_sec_endpoints" = "Stav Proxy a Kolektoru";
+"settings_sec_export" = "Export a nástroje";
+"settings_sec_about" = "O aplikaci PCAPiOS";
+"settings_footer_capture" = "PCAPiOSHook.dylib automaticky zachytává NSURLConnection a NSURLSession požadavky uvnitř aplikací na iOS 5–10+. Běh na pozadí udržuje PCAPiOS aktivní při testování jiných aplikací.";
+"settings_footer_proxy" = "Pro aplikace používající vlastní sockety nebo pro jiné zařízení na Wi-Fi nastav HTTP Proxy v Nastavení Wi-Fi na 127.0.0.1:8888 (nebo LAN IP výše).";
+
+"setting_hook_enabled" = "Substrate Hook v aplikacích";
+"setting_proxy_enabled" = "Místní HTTP / CONNECT Proxy";
+"setting_bg_keepalive" = "Běh na pozadí (Tiché audio)";
+"setting_capture_bodies" = "Ukládat těla dotazů a odpovědí";
+"setting_verify_tls" = "Ověřovat TLS certifikáty";
+"setting_proxy_port" = "Místní HTTP Proxy";
+"setting_lan_proxy" = "Wi-Fi LAN Proxy";
+"setting_spool_file" = "Spool soubor Hooku";
+
+"setting_export_pcap" = "Exportovat .PCAP soubor (Wireshark)";
+"setting_export_har" = "Exportovat .HAR soubor (HTTP Archive)";
+"setting_export_json" = "Exportovat JSON výpis relace";
+"setting_export_curl" = "Kopírovat vše jako cURL skript";
+"setting_clear_all" = "Vymazat všechen zachycený provoz";
+"export_done_title" = "Export dokončen";
+"sample_loaded_msg" = "Ukázkové požadavky starých aplikací byly načteny do seznamu.";
+"cleared_msg" = "Všechen zachycený provoz byl vymazán.";
+"proxy_send_failed" = "Spojení se serverem se přerušilo při odesílání požadavku.";
+"proxy_upload_incomplete" = "Spojení se přerušilo před předáním celého nahrávaného souboru.";

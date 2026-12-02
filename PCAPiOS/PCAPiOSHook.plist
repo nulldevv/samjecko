@@ -1,0 +1,1 @@
+{ Filter = { Bundles = ( "com.apple.Foundation", "com.apple.CFNetwork", "com.apple.mobilesafari", "com.apple.WebKit.Networking" ); }; }

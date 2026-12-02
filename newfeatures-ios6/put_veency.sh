@@ -1,0 +1,2 @@
+#!/bin/bash
+scp -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -i /path/to/your/ssh-key /tmp/veency.plist root@device.example.invalid:/var/mobile/Library/Preferences/com.saurik.Veency.plist

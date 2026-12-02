@@ -1,0 +1,201 @@
+/* Chirpie - čeština */
+
+/* Formátování, čas */
+"%@ posts" = "%@ příspěvků";
+"%@ retweeted" = "%@ přesdílel(a)";
+"%@ viewers" = "%@ diváků";
+"%@ Views" = "%@ zobrazení";
+"%ld days ago" = "před %ld dny";
+"%ld h ago" = "před %ld h";
+"%ld min" = "%ld min";
+"%ld min ago" = "před %ld min";
+"just now" = "právě teď";
+"yesterday" = "včera";
+"Joined %@" = "Založeno %@";
+
+/* Taby a nadpisy */
+"Home" = "Domů";
+"Explore" = "Objevovat";
+"Bookmarks" = "Záložky";
+"Settings" = "Nastavení";
+"Tweet" = "Tweet";
+"For You" = "Pro tebe";
+"Following" = "Sleduje";
+"Followers" = "Sledující";
+"Likes" = "Líbí se";
+"Tweets" = "Tweety";
+"Replies" = "Odpovědi";
+"Media" = "Média";
+"Top" = "Nejlepší";
+"Latest" = "Nejnovější";
+"People" = "Lidé";
+"Trends" = "Trendy";
+"Recent searches" = "Nedávná hledání";
+
+/* Tlačítka a obecné */
+"OK" = "OK";
+"Cancel" = "Zrušit";
+"Done" = "Hotovo";
+"Back" = "Zpět";
+"Close" = "Zavřít";
+"Clear" = "Smazat";
+"Share" = "Sdílet";
+"Copy link" = "Kopírovat odkaz";
+"Version" = "Verze";
+"About" = "O aplikaci";
+"Support the development" = "Podpořit vývoj";
+
+/* Timeline, profil, tweet */
+"Replying to @%@" = "Odpověď uživateli @%@";
+"Protected" = "Soukromý";
+"No tweets to show." = "Žádné tweety.";
+"No tweets to show. Pull down to refresh." = "Žádné tweety. Stáhni dolů pro obnovení.";
+"Nothing to show." = "Nic tu není.";
+"Nothing found." = "Nic se nenašlo.";
+"This profile could not be loaded." = "Profil se nepodařilo načíst.";
+"This tweet could not be loaded." = "Tento tweet se nepodařilo načíst.";
+"Tap the bookmark on a tweet to keep it here." = "Klepni na záložku u tweetu a uloží se sem.";
+"View my profile" = "Zobrazit můj profil";
+"My profile" = "Můj profil";
+"The helper did not report a signed-in account." = "Pomocník nehlásí přihlášený účet.";
+
+/* Hledání */
+"Search Twitter" = "Hledat na Twitteru";
+"Search Twitter for tweets, people and hashtags." = "Hledej na Twitteru tweety, lidi a hashtagy.";
+"Open a link" = "Otevřít odkaz";
+"That does not look like a Twitter link." = "To nevypadá jako odkaz z Twitteru.";
+
+/* Nastavení */
+"Server (your Raspberry Pi)" = "Server (tvoje Raspberry Pi)";
+"The helper on your Pi fetches the tweets. Enter its address, e.g. http://192.168.1.100:8740. 'Stream through the server' routes media through the Pi too - slower, but needed away from home." = "Pomocník na tvém Pi stahuje tweety. Zadej jeho adresu, např. http://192.168.1.100:8740. „Streamovat přes server\" pustí přes Pi i média — pomalejší, ale potřeba mimo domov.";
+"Server address" = "Adresa serveru";
+"Server key" = "Klíč serveru";
+"Test connection" = "Otestovat připojení";
+"Checking…" = "Kontroluji…";
+"Connected as @%@." = "Připojeno jako @%@.";
+"The server is up." = "Server běží.";
+"Set the server address first." = "Nejdřív nastav adresu serveru.";
+"Set the server address in Settings first." = "Nejdřív nastav adresu serveru v Nastavení.";
+"Set your server address to start.\nSettings are behind the button at the top left." = "Pro start nastav adresu serveru.\nNastavení je pod tlačítkem vlevo nahoře.";
+"Stream through the server" = "Streamovat přes server";
+"Timeline" = "Časová osa";
+"Autoplay videos" = "Přehrávat videa automaticky";
+"Show sensitive media" = "Zobrazovat citlivá média";
+"Appearance" = "Vzhled";
+"Dark theme" = "Tmavý vzhled";
+"Network" = "Síť";
+"Verify certificates" = "Ověřovat certifikáty";
+"Data" = "Data";
+"Clear image cache" = "Smazat mezipaměť obrázků";
+"Image cache cleared." = "Mezipaměť obrázků smazána.";
+"Clear bookmarks" = "Smazat záložky";
+"Remove every bookmarked tweet?" = "Odebrat všechny uložené tweety?";
+"Not set" = "Nenastaveno";
+"The helper on your Pi signs in to X and fetches the tweets. Enter its address, e.g. http://192.168.1.100:8740, and the key if you set one. 'Stream through the server' routes media through the Pi too - slower, but needed away from home." = "Pomocník na tvém Pi se přihlásí k X a stahuje tweety. Zadej jeho adresu, např. http://192.168.1.100:8740, a klíč, pokud jsi nějaký nastavil. „Streamovat přes server\" pustí přes Pi i média — pomalejší, ale potřeba mimo domov.";
+"Turn verification off only to reach a server with a self-signed certificate." = "Ověřování vypni jen kvůli serveru s vlastnoručně podepsaným certifikátem.";
+"Chirpie is an unofficial reader for X / Twitter. It shows what your own account can see, through a helper on your server. Not affiliated with X Corp." = "Chirpie je neoficiální čtečka X / Twitteru. Ukazuje to, co vidí tvůj vlastní účet, přes pomocníka na tvém serveru. Nemá nic společného s X Corp.";
+
+/* Otevřít v sesterských aplikacích */
+"Open in Safari" = "Otevřít v Safari";
+"Open in Surfari" = "Otevřít v Surfari";
+"Open in Tubie" = "Otevřít v Tubie";
+"Open in Twitcher" = "Otevřít v Twitcheru";
+"Open in Kicker" = "Otevřít v Kickeru";
+"Open in TikTak" = "Otevřít v TikTaku";
+
+/* Síť a chyby (sdílené s ostatními aplikacemi) */
+"Could not load." = "Nepodařilo se načíst.";
+"Connection failed." = "Připojení selhalo.";
+"Connection lost." = "Spojení ztraceno.";
+"connection timed out" = "vypršel čas připojení";
+"Content decoding failed." = "Dekódování obsahu selhalo.";
+"Could not connect to %@: %@" = "Nelze se připojit k %@: %@";
+"Could not resolve %@ (%s). Is the device online?" = "Nelze přeložit adresu %@ (%s). Je zařízení online?";
+"Receiving the response failed: %@" = "Příjem odpovědi selhal: %@";
+"Request failed (HTTP %ld)." = "Požadavek selhal (HTTP %ld).";
+"Sending the request failed." = "Odeslání požadavku selhalo.";
+"Sending the request failed: %@" = "Odeslání požadavku selhalo: %@";
+"Server certificate rejected: %@. %@" = "Certifikát serveru odmítnut: %@. %@";
+"Certificate verification can be turned off in Settings." = "Ověřování certifikátů lze vypnout v Nastavení.";
+"Check the date and time of this device." = "Zkontroluj datum a čas zařízení.";
+"The certificate bundle is missing, cannot verify the server." = "Chybí balík certifikátů, server nelze ověřit.";
+"The server closed the connection without responding." = "Server ukončil spojení bez odpovědi.";
+"The server did not answer." = "Server neodpověděl.";
+"The server sent an invalid response." = "Server poslal neplatnou odpověď.";
+"The server stopped responding (timeout)." = "Server přestal odpovídat (timeout).";
+"TLS handshake failed: %@" = "Navázání TLS selhalo: %@";
+"TLS handshake timed out." = "Navázání TLS vypršelo.";
+"Unexpected response format." = "Nečekaný formát odpovědi.";
+"Unexpected response: %@" = "Nečekaná odpověď: %@";
+"Cancelled" = "Zrušeno";
+"The live stream ended." = "Živé vysílání skončilo.";
+
+/* Akce, psaní, notifikace, DM (0.2.0) */
+"Me" = "Já";
+"Profile" = "Profil";
+"Notifications" = "Oznámení";
+"Messages" = "Zprávy";
+"Message" = "Zpráva";
+"All" = "Vše";
+"Mentions" = "Zmínky";
+"Reply" = "Odpovědět";
+"Repost" = "Přesdílet";
+"Undo repost" = "Zrušit přesdílení";
+"Quote" = "Citovat";
+"Like" = "Líbí";
+"Bookmark" = "Záložka";
+"Bookmarked" = "Uloženo";
+"Added to your bookmarks." = "Přidáno do záložek.";
+"Follow" = "Sledovat";
+"Open" = "Otevřít";
+"Open in browser" = "Otevřít v prohlížeči";
+"Link copied." = "Odkaz zkopírován.";
+"Delete" = "Smazat";
+"Delete this post?" = "Smazat tento příspěvek?";
+"Deleted." = "Smazáno.";
+"That did not work." = "To se nepovedlo.";
+"New Tweet" = "Nový tweet";
+"New message" = "Nová zpráva";
+"Post" = "Odeslat";
+"Send" = "Odeslat";
+"Photo" = "Fotka";
+"What's happening?" = "Co se děje?";
+"Post your reply" = "Napiš odpověď";
+"Quoting @%@: %@" = "Cituješ @%@: %@";
+"The post could not be sent." = "Příspěvek se nepodařilo odeslat.";
+"The message could not be sent." = "Zprávu se nepodařilo odeslat.";
+"No notifications yet." = "Zatím žádná oznámení.";
+"No messages yet. Say hi!" = "Zatím žádné zprávy. Pozdrav!";
+"No conversations yet. Tap the compose button to start one." = "Zatím žádné konverzace. Klepni na tužku a začni novou.";
+"Open a conversation from someone's profile, or tap the compose button to message a @handle." = "Otevři konverzaci z něčího profilu, nebo klepni na tužku a napiš na @jméno.";
+"Who do you want to message?" = "Komu chceš napsat?";
+"Set your server address in Settings to see your profile." = "Pro zobrazení profilu nastav adresu serveru v Nastavení.";
+"The helper is not signed in yet." = "Pomocník zatím není přihlášený.";
+
+/* Přihlášení přes cookies (multi-user) */
+"Account" = "Účet";
+"Log in" = "Přihlásit";
+"Log out" = "Odhlásit";
+"Your X cookies" = "Tvoje X cookies";
+"Paste both auth_token and ct0." = "Vlož auth_token i ct0.";
+"Log in with your X account to continue." = "Pro pokračování se přihlas svým X účtem.";
+"Log in with your X account to see your profile." = "Pro zobrazení profilu se přihlas svým X účtem.";
+"Could not load your profile." = "Profil se nepodařilo načíst.";
+"Those cookies did not work. Check you copied auth_token and ct0 from x.com while signed in." = "Tyhle cookies nefungují. Zkontroluj, že jsi zkopíroval auth_token a ct0 z x.com v přihlášeném stavu.";
+"In a desktop browser signed in to x.com: open the developer tools → Application → Cookies → https://x.com, and copy the values of auth_token and ct0. They stay on this device and are sent with each request; nothing is stored on the server. On this device, a cookie-viewer tweak can read them too." = "V prohlížeči na počítači přihlášeném na x.com: otevři vývojářské nástroje → Application → Cookies → https://x.com a zkopíruj hodnoty auth_token a ct0. Zůstanou jen na tomhle zařízení a posílají se s každým požadavkem; na serveru se neukládá nic. Na tomhle zařízení je umí přečíst i tweak na prohlížení cookies.";
+
+/* Přihlášení heslem (se souhlasem) */
+"Cookies" = "Cookies";
+"Password" = "Heslo";
+"Your X account" = "Tvůj X účet";
+"@username or email" = "@jméno nebo e-mail";
+"Email (if X asks)" = "E-mail (když X chce)";
+"2FA secret (optional)" = "2FA klíč (volitelné)";
+"I understand and agree" = "Rozumím a souhlasím";
+"Enter your username and password." = "Zadej jméno a heslo.";
+"Please agree to the note below the form first, or use the Cookies tab." = "Nejdřív odsouhlas poznámku pod formulářem, nebo použij záložku Cookies.";
+"Those details did not work." = "Tyhle údaje nefungují.";
+"Those details did not work. Try the Cookies tab, which is more reliable." = "Tyhle údaje nefungují. Zkus záložku Cookies, ta je spolehlivější.";
+"Your password is sent to the server (over HTTPS) and read there in plain text once, only to sign in to X for you. It is never stored or logged, and the operator does not keep it or touch your account - only the resulting cookies come back and are kept on this device. The Cookies tab is safer: there your password never leaves your device." = "Tvoje heslo se pošle na server (přes HTTPS) a tam se jednou přečte v čitelné podobě, jen aby tě přihlásilo na X. Neukládá se ani neloguje a provozovatel si ho nenechává ani nesahá na tvůj účet — zpět se vrátí jen výsledné cookies a ty zůstanou na tomhle zařízení. Záložka Cookies je bezpečnější: tam heslo zařízení vůbec neopustí.";
+
+"The server closed the connection before the response was complete." = "Server ukončil spojení před přijetím celé odpovědi.";

@@ -1,0 +1,61 @@
+/* Revine - texts shown inside Vine (English) */
+
+"ReadOnlyTitle" = "Viewing only";
+"OK" = "OK";
+"UnreachableMessage" = "diVine could not be reached. Check the connection and try again.";
+"NotFoundMessage" = "This is no longer on diVine.";
+"PageUnavailable" = "This page of Vine no longer exists.";
+
+"User" = "User";
+"GuestName" = "Guest";
+"GuestDescription" = "Watching Vines from diVine with Revine";
+
+"ChannelClassics" = "Classic Vines";
+"ChannelNew" = "New on diVine";
+"ChannelComedy" = "Comedy";
+"ChannelAnimals" = "Animals";
+"ChannelMusic" = "Music";
+"ChannelDance" = "Dance";
+"ChannelArt" = "Art";
+"ChannelEntertainment" = "Entertainment";
+"ChannelFamily" = "Family";
+"ChannelSports" = "Sports";
+"ChannelFashion" = "Fashion";
+"ChannelFood" = "Food";
+"ChannelTravel" = "Travel";
+"ChannelGaming" = "Gaming";
+"ChannelEducation" = "Education";
+"ChannelNews" = "News";
+
+"ExploreFeeds" = "Feeds";
+"ExplorePopularNow" = "Popular now";
+"ExploreTrendingTags" = "Trending tags";
+"ExploreChannels" = "Channels";
+"ExploreNote" = "Videos from diVine (divine.video): the Vine archive and new loops. Revine is not affiliated with Vine, Twitter or diVine.";
+
+/* Network errors (the other texts of the network layer are English already) */
+"Certificate verification can be turned off in Settings." = "The server's certificate did not pass the check.";
+
+/* Real diVine sign-in */
+"ReadOnlyMessage" = "This Vine action is not supported by Revine. Use + to record and publish videos.";
+"LoginTitle" = "Sign in to diVine";
+"LoginHelp" = "Sign in with your diVine email and password. Revine requests full event-signing permission so you can publish videos, comments, likes, follows and profile changes. Its code only signs supported Vine actions. Tokens stay in the iOS Keychain. Existing read-only sessions must sign out and sign in again. Use the + camera button to record or choose a video; Publish shares it publicly. Passwords go directly to login.divine.video over verified HTTPS. Guest viewing: guest@revine.local and any password.";
+"LoginNeedsEmail" = "Enter your diVine email and password. For a guest, use guest@revine.local and any password.";
+"LoginInvalid" = "diVine did not accept this email and password. Your old Vine password does not sign in to diVine.";
+"LoginVerify" = "diVine could not authorize this login. Verify your email and check that you can sign in at divine.video.";
+"LoginRateLimited" = "Too many login attempts. Wait before trying again.";
+"LoginNetworkError" = "Could not complete a secure connection to diVine. Try again later.";
+"LoginInvalidResponse" = "diVine returned an unexpected login response. Sign-in was not completed.";
+"LoginStorageError" = "Could not safely update the login in the iOS Keychain. Unlock your device and try again.";
+"LoginExpired" = "Your diVine session has expired. Log out in Vine and sign in again.";
+"LoginCreateAccount" = "Create or recover your diVine account at divine.video, then use Vine's Log In form. Revine does not create accounts.";
+
+"SocialRejected" = "diVine rejected this action. Nothing was confirmed.";
+
+"SocialUnconfirmed" = "diVine did not confirm the action. Check your connection before trying again.";
+
+"SocialLogin" = "Sign out and sign in again to authorize social actions.";
+
+"SocialCommentEmpty" = "Enter a comment (up to 10000 characters).";
+
+"The server closed the connection before the response was complete." = "The server closed the connection before the response was complete.";

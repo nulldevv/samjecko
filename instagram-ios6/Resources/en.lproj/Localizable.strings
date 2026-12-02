@@ -1,0 +1,287 @@
+/* Login */
+"Sign in with your Instagram account" = "Sign in with your Instagram account";
+"Username" = "Username";
+"Password" = "Password";
+"Log In" = "Log In";
+"Enter your username and password." = "Enter your username and password.";
+"Login failed." = "Login failed.";
+"Instagram didn't accept the sign-in from this app. Please try again in a few minutes." = "Instagram didn't accept the sign-in from this app. Please try again in a few minutes.";
+"Reason" = "Reason";
+"Two-Factor Authentication" = "Two-Factor Authentication";
+"Enter the code from your authenticator app or SMS." = "Enter the code from your authenticator app or SMS.";
+"Enter the code from your authenticator app." = "Enter the code from your authenticator app.";
+"Enter the code Instagram sent you by text message." = "Enter the code Instagram sent you by text message.";
+"Instagram sent a code to confirm this sign-in, by e-mail or text message. Enter it here." = "Instagram sent a code to confirm this sign-in, by e-mail or text message. Enter it here.";
+"Instagram sent a code to %@ to confirm this sign-in. Enter it here." = "Instagram sent a code to %@ to confirm this sign-in. Enter it here.";
+"Instagram wants a code for this sign-in, but the next step didn't open. Try again in a few minutes, or confirm the sign-in in the Instagram app first." = "Instagram wants a code for this sign-in, but the next step didn't open. Try again in a few minutes, or confirm the sign-in in the Instagram app first.";
+"Couldn't sign in. Please try again." = "Couldn't sign in. Please try again.";
+"Details" = "Details";
+"Code" = "Code";
+"Verify" = "Verify";
+"Verification failed." = "Verification failed.";
+"Cancel" = "Cancel";
+
+/* Feed */
+"%@ likes" = "%@ likes";
+
+/* Profile */
+"Profile" = "Profile";
+"Posts" = "Posts";
+"Followers" = "Followers";
+"Following" = "Following";
+"Follow" = "Follow";
+"Requested" = "Requested";
+"User not found." = "User not found.";
+
+/* Stories */
+"Stories" = "Stories";
+
+/* Comments */
+"Comments" = "Comments";
+"Done" = "Done";
+"Add a comment..." = "Add a comment...";
+"Post" = "Post";
+"Comment" = "Comment";
+
+/* Search */
+"Search" = "Search";
+"Search users..." = "Search users...";
+
+/* Settings */
+"Settings" = "Settings";
+"Account" = "Account";
+"Network" = "Network";
+"Not logged in" = "Not logged in";
+"Log Out" = "Log Out";
+"Are you sure?" = "Are you sure?";
+"Verify TLS certificates" = "Verify TLS certificates";
+"Clear search history" = "Clear search history";
+"Search history cleared." = "Search history cleared.";
+
+/* Links */
+"Open a link" = "Open a link";
+"That does not look like an Instagram link." = "That does not look like an Instagram link.";
+
+/* Errors */
+"Request failed (HTTP %ld)." = "Request failed (HTTP %ld).";
+"Unexpected response format." = "Unexpected response format.";
+
+/* Tab bar */
+"Home" = "Home";
+"Explore" = "Explore";
+"Activity" = "Activity";
+"Direct" = "Direct";
+
+/* Profile / grid */
+"This account is private" = "This account is private";
+"Follow this account to see their photos and videos." = "Follow this account to see their photos and videos.";
+"Couldn't load your profile." = "Couldn't load your profile.";
+"Saved" = "Saved";
+"You haven't saved anything yet." = "You haven't saved anything yet.";
+"Nothing here yet." = "Nothing here yet.";
+"Nothing to explore right now." = "Nothing to explore right now.";
+"Likes" = "Likes";
+"That post isn't available." = "That post isn't available.";
+"Photo" = "Photo";
+
+/* Activity */
+"No recent activity." = "No recent activity.";
+
+/* Feed / explore */
+"Suggested for you" = "Suggested for you";
+"Couldn't load the feed." = "Couldn't load the feed.";
+"Reels" = "Reels";
+"Couldn't load the story." = "Couldn't load the story.";
+"This story is no longer available." = "This story is no longer available.";
+
+/* Direct messages */
+"No messages yet." = "No messages yet.";
+"Shared a post by %@" = "Shared a post by %@";
+"Video" = "Video";
+"Voice" = "Voice";
+"Message..." = "Message...";
+"Send" = "Send";
+"The message didn't send." = "The message didn't send.";
+"Shared a post" = "Shared a post";
+"Shared a story" = "Shared a story";
+"Voice message" = "Voice message";
+"Sent a heart" = "Sent a heart";
+"Like" = "Like";
+"Couldn't play the voice message." = "Couldn't play the voice message.";
+"Unsupported message" = "Unsupported message";
+"Seen" = "Seen";
+"Tap to view the photo" = "Tap to view the photo";
+"Tap to view the video" = "Tap to view the video";
+"Opened photo" = "Opened photo";
+"Opened video" = "Opened video";
+
+/* Challenge / checkpoint */
+"Verify it's you" = "Verify it's you";
+"Instagram needs to verify it's you. A code will be sent to your e-mail or phone." = "Instagram needs to verify it's you. A code will be sent to your e-mail or phone.";
+"Enter the code Instagram sent to your email or phone." = "Enter the code Instagram sent to your email or phone.";
+"Where should we send the code?" = "Where should we send the code?";
+"Email" = "Email";
+"Text message" = "Text message";
+"That code didn't work. Try again." = "That code didn't work. Try again.";
+"There is no pending verification." = "There is no pending verification.";
+"Instagram wants to check it's you." = "Instagram wants to check it's you.";
+"Your session expired. Please log in again." = "Your session expired. Please log in again.";
+"Instagram asked for a security check. Verify here with a code sent to your e-mail or phone, or confirm it in the Instagram app or on instagram.com and try again." = "Instagram asked for a security check. Verify here with a code sent to your e-mail or phone, or confirm it in the Instagram app or on instagram.com and try again.";
+"Instagram still asks for a check it can't do here. Confirm it in the Instagram app or on instagram.com, then try again." = "Instagram still asks for a check it can't do here. Confirm it in the Instagram app or on instagram.com, then try again.";
+"Was this you?" = "Was this you?";
+"Instagram noticed unusual activity on this account. Confirm that it was you to continue." = "Instagram noticed unusual activity on this account. Confirm that it was you to continue.";
+"Enter the code Instagram sent to %@." = "Enter the code Instagram sent to %@.";
+"It was me" = "It was me";
+"Verified. Loading again." = "Verified. Loading again.";
+"Verified. Please log in again." = "Verified. Please log in again.";
+"The password you entered is incorrect." = "The password you entered is incorrect.";
+"Your version of Instagram is out of date." = "Your version of Instagram is out of date.";
+"That username doesn't belong to an account." = "That username doesn't belong to an account.";
+
+/* Links / external */
+"Copy link" = "Copy link";
+"Open in Safari" = "Open in Safari";
+"Open in Surfari" = "Open in Surfari";
+"Open in Tubie" = "Open in Tubie";
+"Open in Twitcher" = "Open in Twitcher";
+"Open in Kicker" = "Open in Kicker";
+
+/* Relative dates */
+"just now" = "just now";
+"yesterday" = "yesterday";
+"%ld min" = "%ld min";
+"%ld min ago" = "%ld min ago";
+"%ld h ago" = "%ld h ago";
+"%ld days ago" = "%ld days ago";
+"%@ viewers" = "%@ viewers";
+"The live stream ended." = "The live stream ended.";
+
+/* Network / TLS errors */
+"OK" = "OK";
+"Cancelled" = "Cancelled";
+"Connection failed." = "Connection failed.";
+"Connection lost." = "Connection lost.";
+"connection timed out" = "connection timed out";
+"Content decoding failed." = "Content decoding failed.";
+"Could not connect to %@: %@" = "Could not connect to %@: %@";
+"Could not resolve %@ (%s). Is the device online?" = "Could not resolve %@ (%s). Is the device online?";
+"Receiving the response failed: %@" = "Receiving the response failed: %@";
+"Sending the request failed." = "Sending the request failed.";
+"Sending the request failed: %@" = "Sending the request failed: %@";
+"The server closed the connection without responding." = "The server closed the connection without responding.";
+"The server closed the connection before the response was complete." = "The server closed the connection before the response was complete.";
+"The server sent an invalid response." = "The server sent an invalid response.";
+"The server stopped responding (timeout)." = "The server stopped responding (timeout).";
+"Unexpected response: %@" = "Unexpected response: %@";
+"Server certificate rejected: %@. %@" = "Server certificate rejected: %@. %@";
+"Certificate verification can be turned off in Settings." = "Certificate verification can be turned off in Settings.";
+"Check the date and time of this device." = "Check the date and time of this device.";
+"The certificate bundle is missing, cannot verify the server." = "The certificate bundle is missing, cannot verify the server.";
+"TLS handshake failed: %@" = "TLS handshake failed: %@";
+"TLS handshake timed out." = "TLS handshake timed out.";
+
+/* Hashtags, links in texts */
+"%@ posts" = "%@ posts";
+"Search users or #hashtags" = "Search users or #hashtags";
+"No posts with this hashtag yet." = "No posts with this hashtag yet.";
+"This post is no longer available." = "This post is no longer available.";
+
+/* Sharing a post */
+"Share" = "Share";
+"Send to" = "Send to";
+"Write a message..." = "Write a message...";
+"Copy Link" = "Copy Link";
+"Share via..." = "Share via...";
+"Link copied" = "Link copied";
+"Recent" = "Recent";
+"Results" = "Results";
+"Group" = "Group";
+"No chats yet." = "No chats yet.";
+"No users found." = "No users found.";
+"Sent" = "Sent";
+"The post didn't send." = "The post didn't send.";
+
+/* Direct: photos and voice messages */
+"Take Photo" = "Take Photo";
+"Choose Existing" = "Choose Existing";
+"Photo ready to send" = "Photo ready to send";
+"Remove" = "Remove";
+"Recording" = "Recording";
+"Ready to send" = "Ready to send";
+"Too short" = "Too short";
+"The upload failed." = "The upload failed.";
+"The microphone could not be started." = "The microphone could not be started.";
+"Gramify can't use the microphone. Allow it in Settings > Privacy > Microphone." = "Gramify can't use the microphone. Allow it in Settings > Privacy > Microphone.";
+
+/* Requests */
+"Follow requests" = "Follow requests";
+"%@ and others" = "%@ and others";
+"Confirm" = "Confirm";
+"Delete" = "Delete";
+"No requests." = "No requests.";
+"Message requests" = "Message requests";
+"Accept the message request?" = "Accept the message request?";
+"Accept" = "Accept";
+"Accepted" = "Accepted";
+"Something went wrong." = "Something went wrong.";
+
+/* Calls in a chat's history */
+"Call" = "Call";
+"Call started" = "Call started";
+"Call ended" = "Call ended";
+"Missed call" = "Missed call";
+"Video call" = "Video call";
+"Video call started" = "Video call started";
+"Video call ended" = "Video call ended";
+"Missed video call" = "Missed video call";
+
+/* Someone typing in a chat (the live connection) */
+"Typing..." = "Typing…";
+
+/* A message held in a chat: its menu, a reply, unsending */
+"Reply" = "Reply";
+"Save" = "Save";
+"Unsend" = "Unsend";
+"Reply to: %@" = "Reply to: %@";
+"“%@”" = "“%@”";
+"Unsend message?" = "Unsend message?";
+"It will be removed for everyone in the chat." = "It will be removed for everyone in the chat.";
+"Couldn't unsend the message." = "Couldn't unsend the message.";
+
+/* Saving photos and videos into the photo library */
+"Save to Photos" = "Save to Photos";
+"Saving..." = "Saving…";
+"Saved to Photos" = "Saved to Photos";
+"Nothing to save" = "Nothing to save";
+"Couldn't save it." = "Couldn't save it.";
+"This video can't be kept in the photo library of this device." = "This video can't be kept in the photo library of this device.";
+"Gramify may not use your photos. Allow it in Settings > Privacy > Photos." = "Gramify may not use your photos. Allow it in Settings > Privacy > Photos.";
+
+/* Settings: the look and the sounds */
+"Appearance" = "Appearance";
+"Dark" = "Dark";
+"Light" = "Light";
+"Sounds" = "Sounds";
+"Message sounds" = "Message sounds";
+
+"Data saver" = "Data saver";
+"Data saver details" = "Smaller images and videos, with still previews for animated images. Quality changes apply when content is loaded again.";
+"Chat theme" = "Chat theme";
+"Chat theme local" = "Theme for this chat on this device only";
+"Default theme" = "Default theme";
+"Ocean" = "Ocean";
+"Forest" = "Forest";
+"Lavender" = "Lavender";
+
+"Like message" = "Like message";
+"Unlike message" = "Unlike message";
+"This message cannot be liked yet." = "This message cannot be liked yet.";
+"Instagram did not confirm the reaction." = "Instagram did not confirm the reaction.";
+
+"Instagram paused requests. Try again in %ld min." = "Instagram paused requests. Try again in %ld min.";
+
+/* An accepted outgoing item not yet seen in server history. */
+"Unconfirmed" = "Unconfirmed";
+
+/* A failed text retained because a newer draft is already in the composer. */
+"Failed" = "Failed";

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>entry</key>
+	<dict>
+		<key>bundle</key>
+		<string>IOS6ModernFeaturesPrefs</string>
+		<key>cell</key>
+		<string>PSLinkCell</string>
+		<key>detail</key>
+		<string>IOS6ModernFeaturesPrefsListController</string>
+		<key>icon</key>
+		<string>IOS6ModernFeaturesPrefs.png</string>
+		<key>label</key>
+		<string>iOS 6 Modern Features</string>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,65 @@
+/* Wasp České lokalizační řetězce */
+
+/* Tab Bar */
+"Now Playing" = "Přehrává se";
+"Queue" = "Fronta";
+"Playlists" = "Playlisty";
+"Library" = "Knihovna";
+"Settings" = "Nastavení";
+
+/* Obrazovka přehrávače */
+"Not Playing" = "Nic nehraje";
+"Unknown Artist" = "Neznámý interpret";
+"Unknown Title" = "Neznámá skladba";
+"Unknown Album" = "Neznámé album";
+"Disconnected" = "Odpojeno";
+"Connecting..." = "Připojování...";
+"Connected" = "Připojeno";
+"Shuffle: Off" = "Náhodně: Vypnuto";
+"Shuffle: On" = "Náhodně: Zapnuto";
+"Shuffle: Auto-DJ" = "Náhodně: Auto-DJ";
+"Repeat: None" = "Opakování: Vypnuto";
+"Repeat: All" = "Opakování: Vše";
+"Repeat: One" = "Opakování: Jedna";
+"Lyrics" = "Text písně";
+"No Lyrics Available" = "Pro tuto skladbu není dostupný žádný text.";
+
+/* Fronta / Playlisty */
+"Now Playing Queue" = "Fronta přehrávání";
+"Empty Queue" = "Fronta je prázdná";
+"Clear Queue" = "Vymazat frontu";
+"Remove from Queue" = "Odebrat";
+"Play Next" = "Přehrát jako další";
+"Tracks" = "Skladby";
+"No Playlists Found" = "V MusicBee nebyly nalezeny žádné playlisty.";
+
+/* Knihovna */
+"Music Library" = "Hudební knihovna";
+"Artists" = "Umělci";
+"Albums" = "Alba";
+"Genres" = "Žánry";
+"All Tracks" = "Všechny skladby";
+
+/* Nastavení a připojení */
+"Connection" = "Připojení";
+"Server IP Address" = "IP adresa počítače";
+"Port" = "Port";
+"Connect" = "Připojit";
+"Disconnect" = "Odpojit";
+"Auto-Discovery" = "Automatické vyhledávání";
+"Discovered Servers" = "Nalezené servery";
+"Searching for MusicBee..." = "Hledám MusicBee na Wi-Fi...";
+"No servers found yet" = "Zatím nenalezen žádný server. Ověřte, že je v PC povolen plugin MusicBee Remote.";
+"Preferences" = "Předvolby";
+"Vibrate on Track Change" = "Zavibrovat při změně skladby";
+"Keep Screen Awake" = "Ponechat displej rozsvícený";
+"Cover on the Left" = "Obal vlevo";
+"About" = "O aplikaci";
+"Version" = "Verze";
+"MusicBee Remote Client" = "Dálkový ovladač MusicBee pro iOS 6";
+"Author" = "Autor";
+"Done" = "Hotovo";
+"Cancel" = "Zrušit";
+"OK" = "OK";
+"Error" = "Chyba";
+"Cannot connect to MusicBee. Please check your PC IP and port." = "Nelze se připojit k MusicBee. Zkontrolujte prosím IP adresu a port PC.";

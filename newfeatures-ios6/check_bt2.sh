@@ -1,0 +1,2 @@
+#!/bin/bash
+strings /path/to/theos/sdks/iPhoneOS6.1.sdk/System/Library/PrivateFrameworks/MobileBluetooth.framework/MobileBluetooth 2>/dev/null | grep -iE "class|manager|shared|enable|disable|power|state" | head -30

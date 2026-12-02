@@ -1,0 +1,3 @@
+#!/bin/sh
+launchctl unload /Library/LaunchDaemons/com.ios6.kodium.shelld.plist 2>/dev/null
+exit 0

@@ -1,0 +1,19 @@
+#import <UIKit/UIKit.h>
+#if __IPHONE_OS_VERSION_MIN_REQUIRED < 60000
+#import "PSTCollectionView.h"
+#define UICollectionView PSUICollectionView
+#define UICollectionViewCell PSUICollectionViewCell
+#define UICollectionReusableView PSUICollectionReusableView
+#define UICollectionViewFlowLayout PSUICollectionViewFlowLayout
+#define UICollectionViewLayout PSUICollectionViewLayout
+#define UICollectionViewDelegate PSUICollectionViewDelegate
+#define UICollectionViewDataSource PSUICollectionViewDataSource
+#define UICollectionViewDelegateFlowLayout PSUICollectionViewDelegateFlowLayout
+#define UICollectionElementKindSectionHeader PSTCollectionElementKindSectionHeader
+#define UICollectionElementKindSectionFooter PSTCollectionElementKindSectionFooter
+#define UICollectionViewScrollDirectionVertical PSTCollectionViewScrollDirectionVertical
+@interface NSIndexPath (ALEarlierCollectionIndex)
++ (NSIndexPath *)indexPathForItem:(NSInteger)item inSection:(NSInteger)section;
+- (NSInteger)item;
+@end
+#endif

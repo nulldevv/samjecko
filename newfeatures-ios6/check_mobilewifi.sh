@@ -1,0 +1,2 @@
+#!/bin/bash
+strings /path/to/theos/sdks/iPhoneOS6.1.sdk/System/Library/PrivateFrameworks/MobileWiFi.framework/MobileWiFi 2>/dev/null | grep -iE "class|interface|wifi|enable|disable|set|power" | head -30

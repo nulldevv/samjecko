@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Surfari</title>
+<style>
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; margin: 0; padding: 16px; background: #f2f2f5; color: #333; }
+body.dark { background: #1c1c1e; color: #eee; }
+h1 { font-size: 24px; margin: 8px 0 14px; text-align: center; color: #2b5fb3; }
+body.dark h1 { color: #8ab4f8; }
+form { text-align: center; margin-bottom: 18px; }
+input[type=text] { width: 80%; max-width: 480px; font-size: 17px; padding: 9px 12px; border: 1px solid #bbb; border-radius: 8px; -webkit-appearance: none; background: #fff; color: #222; }
+body.dark input[type=text] { background: #2c2c2e; border-color: #555; color: #eee; }
+input[type=submit] { font-size: 17px; padding: 9px 16px; margin-top: 8px; border: 0; border-radius: 8px; background: #4a90e2; color: #fff; }
+h2 { font-size: 15px; color: #888; margin: 18px 4px 8px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px; }
+.tiles { overflow: hidden; margin: 0 -5px; }
+.tiles a { float: left; width: 25%; -webkit-box-sizing: border-box; box-sizing: border-box; padding: 5px; text-decoration: none; color: inherit; }
+@media (max-width: 500px) { .tiles a { width: 50%; } }
+.tiles .tile { display: block; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px 10px 10px; height: 44px; overflow: hidden; -webkit-box-shadow: 0 1px 1px rgba(0,0,0,0.04); }
+body.dark .tiles .tile { background: #2c2c2e; border-color: #444; }
+.tile .letter { float: left; width: 36px; height: 36px; line-height: 36px; margin-right: 10px; border-radius: 8px; background: #4a90e2; color: #fff; font-size: 20px; text-align: center; font-weight: bold; }
+.tile .title { display: block; font-size: 15px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.tile .host { display: block; font-size: 12px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+.links { list-style: none; padding: 0; margin: 24px auto 0; max-width: 560px; }
+.links li { margin: 0; }
+.links a { display: block; padding: 12px 14px; background: #fff; border: 1px solid #ddd; margin-bottom: -1px; color: #222; text-decoration: none; font-size: 17px; }
+body.dark .links a { background: #2c2c2e; border-color: #444; color: #eee; }
+.links li:first-child a { border-radius: 8px 8px 0 0; }
+.links li:last-child a { border-radius: 0 0 8px 8px; }
+.links .sub { color: #888; font-size: 13px; display: block; }
+.empty { color: #999; font-size: 14px; margin: 0 6px; }
+</style>
+</head>
+<body>
+<h1>Surfari</h1>
+<form id="search" action="https://lite.duckduckgo.com/lite/" method="get">
+  <input type="text" name="q" id="q" placeholder="Search with DuckDuckGo" data-cs-placeholder="Hledat na DuckDuckGo" autocorrect="off" autocapitalize="off">
+  <input type="submit" value="Search" data-cs-value="Hledat">
+</form>
+<h2 data-cs="Často navštěvované">Frequently visited</h2>
+<div class="tiles" id="top"><p class="empty" data-cs="Zatím žádné navštívené stránky.">No visited sites yet.</p></div>
+<h2 data-cs="Záložky">Bookmarks</h2>
+<div class="tiles" id="bookmarks"></div>
+<ul class="links">
+  <li><a id="help" href="help.html"><span data-cs="Nápověda">Help</span><span class="sub" data-cs="gesta, zkratky, soukromí a co nefunguje">gestures, shortcuts, privacy and what does not work</span></a></li>
+</ul>
+<script>
+(function () {
+  // English, or Czech when the system language is Czech (the two languages of the app)
+  var cs = /^cs(-|_|$)/i.test(navigator.language || '');
+  var T = cs ? { searchOn: 'Hledat na ', web: 'webu', noBookmarks: 'Žádné záložky.' }
+             : { searchOn: 'Search with ', web: 'the web', noBookmarks: 'No bookmarks yet.' };
+  if (cs) {
+    document.documentElement.lang = 'cs';
+    var all = document.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], text = el.getAttribute('data-cs'), hint = el.getAttribute('data-cs-placeholder'), value = el.getAttribute('data-cs-value');
+      if (text) el.textContent = text;
+      if (hint) el.placeholder = hint;
+      if (value) el.value = value;
+    }
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function host(u) { var m = /^[a-z]+:\/\/([^\/?#]+)/i.exec(u); return m ? m[1].replace(/^www\./, '') : u; }
+  function tiles(list) {
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      // (web pages only: a javascript: bookmarklet would run in this page, where it has nothing to do)
+      if (!e || typeof e.url !== 'string' || !/^https?:\/\//i.test(e.url)) continue;
+      var title = e.title || host(e.url), letter = (host(e.url).charAt(0) || '?').toUpperCase();
+      h += '<a href="' + esc(e.url) + '"><span class="tile"><span class="letter">' + esc(letter) + '</span><span class="title">' + esc(title) + '</span><span class="host">' + esc(host(e.url)) + '</span></span></a>';
+    }
+    return h;
+  }
+  // Filled in by the app: theme, search engine, bookmarks and the most visited sites.
+  window.brSetHome = function (data) {
+    if (!data) return;
+    if (data.dark) {
+      document.body.className = 'dark';
+      document.getElementById('help').setAttribute('href', 'help.html?dark');
+    }
+    if (data.searchAction) {
+      document.getElementById('search').action = data.searchAction;
+      document.getElementById('q').placeholder = T.searchOn + (data.searchName || T.web);
+    }
+    var top = data.top && data.top.length ? tiles(data.top) : '';
+    if (top) document.getElementById('top').innerHTML = top;
+    var marks = data.bookmarks && data.bookmarks.length ? tiles(data.bookmarks) : '';
+    document.getElementById('bookmarks').innerHTML = marks || '<p class="empty">' + esc(T.noBookmarks) + '</p>';
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Package: com.ios6.ogrind
+Name: OGrind
+Version: 0.2.0
+Architecture: iphoneos-arm
+Description: Native iOS 5-10 open-source grid, Right Now & realtime chat client with classic skeuomorphic dark-gold UI and TLS 1.3 transport.
+Maintainer: OGrind Contributors
+Author: OGrind Contributors
+Section: Social
+Depends: firmware (>= 5.0)

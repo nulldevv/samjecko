@@ -1,0 +1,14 @@
+Config/TVAdbLocalConfig.h
+vendor/mbedtls/
+vendor/*.a
+Resources/cacert.pem
+.theos/
+packages/
+
+.theos/
+packages/
+dist/
+tools/local.json
+*.ipa
+*.deb
+*.log
